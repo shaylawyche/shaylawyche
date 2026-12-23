@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shayla Wyche, Product</title>
+<meta name="claude:search" content="Personal portfolio of a product leader for data and AI platforms. It opens on an illustrated portrait of her holding a laptop whose screen shows the portfolio; she turns her head to follow the cursor, and scrolling zooms into the laptop until the portfolio fills the window and can be used. The portfolio itself is a pink bento grid of tiles: intro, portrait, live prototypes, impact bars and a list of offerings whose letters thicken gently near the cursor. Scrolling turns it into a poster: giant condensed type, wavy line art, a career timeline that draws itself and a work section where curved case study cards turn on a tilted ring with a ribbon. Also has case studies for Spend Insights, a live budgeting prototype, and Product Insights Hub, a live product analytics prototype, plus skills, leadership, experience and contact.">
+<meta name="description" content="Shayla Wyche: product leader for data and AI platforms in financial services. VP Product at JPMorganChase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@300..900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* Top: a bento grid in soft pinks. Scrolling down: a type poster with wavy lines,
+   an about box with a career line that draws itself, over a perspective floor, then a turning ring of work cards. */
+:root{color-scheme:light;
+--bg:#fff5f6;--tile:#fcdde0;--pink:#ff2a55;--acc:#c13b58;--accink:#c13b58;
+--ink:#1d0b10;--soft:#6e4a53;--line:color-mix(in srgb,#c13b58 28%,#fff5f6);
+--main:#ff2a55;--mainbg:#fcdde0;--mint:#ff2a55;--mintink:#420b17;--cobalt:#c13b58;--panel:#fcdde0;
+--fh:"Geist",system-ui,sans-serif;--fb:"DM Sans",system-ui,sans-serif;--fd:"Anton","Impact","Arial Narrow",sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);letter-spacing:-.03em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,4.6vw,68px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:700;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--accink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:62ch}
+.meta{font-size:14px;color:var(--soft);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13.5px;font-weight:500;padding:5px 12px;border-radius:999px;border:1.5px solid var(--acc);color:var(--accink);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:#fff;font-size:13.5px;font-weight:500;padding:5px 14px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);font-size:15.5px}
+.btn.solid{background:var(--ink);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+
+/* nav: thin ruled bar */
+body>header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:stretch;min-height:56px;max-width:1600px;margin:0 auto}
+nav>*{display:flex;align-items:center;padding:0 clamp(12px,1.6vw,22px);border-right:1px solid var(--line)}
+nav>*:last-child{border-right:0}
+.mono{font:22px/1 var(--fd);color:var(--ink);text-decoration:none;background:var(--tile)}
+.links{gap:clamp(14px,2.4vw,36px);flex:1}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:12px 0}
+.links a:hover{color:var(--accink)}
+.avail{font-size:14.5px;color:var(--soft);gap:10px}
+.avail a{background:var(--acc);color:#fff;text-decoration:none;font-weight:600;padding:8px 16px;border-radius:999px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.8fr) minmax(0,1.08fr);gap:16px;padding:16px max(16px,1.2vw);max-width:1600px;margin:0 auto}
+.col{display:flex;flex-direction:column;gap:16px}
+.tile{background:var(--tile);border-radius:22px;padding:clamp(20px,2vw,28px);position:relative;overflow:hidden}
+.grow{flex:1}
+.intro{display:flex;flex-direction:column}
+.intro .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:absolute;top:clamp(20px,2vw,28px);right:clamp(20px,2vw,28px)}
+.intro h1{font-size:clamp(38px,4vw,58px)}
+.intro .upd{font-size:13.5px;color:var(--soft)}
+.intro h1 span{display:block}
+.intro .sub{margin-top:12px;font-size:clamp(17px,1.4vw,19px);max-width:34ch;color:var(--ink)}
+.photo{padding:0;background:var(--acc);height:clamp(230px,25vw,330px)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.photo span{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--ink);font-weight:600;font-size:14.5px;padding:8px 14px;border-radius:999px}
+.marq{padding:0;height:64px;display:flex;align-items:center}
+.ticker{display:flex;flex:none;width:max-content;animation:slide 38s linear infinite}
+.ticker span{flex:none;font:600 22px/1 var(--fh);letter-spacing:-.02em;color:var(--accink);opacity:.75;white-space:nowrap;padding-right:34px}
+.ticker span::after{content:"✦";margin-left:34px;font-size:14px;vertical-align:middle;color:var(--acc)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.th{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.th h2{font-size:clamp(22px,1.9vw,28px)}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.t-sn{background:#1d4a36;border:1px solid #163828}.t-sn b{color:#141a2e}.t-sn .live{color:#17724a!important}.t-sn .live::before{background:#17724a!important}
+@media(max-width:520px){.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.thumb{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:10px}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.thumb b{position:relative;background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.2}
+.thumb b small{display:block;font-weight:500;font-size:12.5px;color:var(--soft)}
+.t1{background:var(--acc)}.t2{background:var(--pink)}.t3{background:#e65d7f}
+.t-si{background:#f4f5fa;border:1px solid #e3e5ee}.t-ph{background:#eef1f3;border:1px solid #dfe4e8}
+.t-si b,.t-ph b{border:1px solid #e3e5ee;color:#141a2e}
+.t-si .live{color:#4f46e5!important}.t-si .live::before{background:#4f46e5!important}
+.t-ph .live{color:#00796b!important}.t-ph .live::before{background:#00897b!important}
+.tnote{font-size:14.5px;color:var(--soft);margin-top:8px}
+a.thumb{text-decoration:none;color:inherit}a.thumb:hover{transform:translateY(-3px)}
+a.thumb .live{display:inline-flex;align-items:center;gap:5px;color:var(--accink)}
+a.thumb .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.card .links2{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
+.card .body>a.more,.card .body>.nda{display:flex;justify-content:center}
+.cs-top .btns{margin-top:22px}
+.scroll{overflow-x:auto}
+.rule{border:0;border-top:1.5px solid var(--acc);opacity:.5;margin:10px 0}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;align-items:center;gap:12px;font-size:15px}
+.bar i{display:block;height:6px;border-radius:6px;background:#fff;position:relative}
+.bar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--acc);border-radius:6px}
+.bar b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+/* the bars grow to their value when the Impact tile comes into view */
+.bar i::after{transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.bar:nth-child(2) i::after{transition-delay:.1s}.bar:nth-child(3) i::after{transition-delay:.2s}.bar:nth-child(4) i::after{transition-delay:.3s}
+.bars.wait:not(.in) .bar i::after{width:0}
+/* a small nudge to keep scrolling once the intro tiles are on screen */
+.nudge{position:fixed;left:50%;bottom:16px;z-index:15;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(120,30,60,.22);transition:opacity .35s;animation:nudge 1.8s ease-in-out infinite}
+.nudge svg{width:18px;height:18px}
+.nudge.gone{opacity:0;pointer-events:none}
+@keyframes nudge{50%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.nudge{animation:none}.bar i::after{transition:none}}
+.offer{container-type:inline-size;display:flex;flex-direction:column;justify-content:flex-start;gap:14px}
+.offer h2{font-size:clamp(22px,1.9vw,28px)}
+.words{list-style:none;margin:0;padding:0;font:400 min(19px,7.4cqw)/1.36 var(--fh);letter-spacing:-.015em;cursor:default}
+.words li{white-space:pre}
+.words .lt{display:inline-block;white-space:pre}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.stats{background:var(--acc);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.stats .k{font-size:14px;opacity:.85}
+.stats .big{font:700 clamp(60px,5.6vw,96px)/.9 var(--fh);letter-spacing:-.05em;display:block;margin-top:6px;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(40%);opacity:0}}
+.stats .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1.5px solid rgba(255,255,255,.4);padding-top:16px}
+.stats .two>div{container-type:inline-size}
+.stats .two b{display:block;font:700 min(40px,19cqw)/1 var(--fh);letter-spacing:-.03em;white-space:nowrap}
+.stats .two b small{font-size:.55em;font-weight:600;margin-left:.04em}
+.stats .two span{font-size:14px;opacity:.9;display:block;margin-top:6px;line-height:1.35}
+.talk{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.talk h2{font-size:clamp(24px,2.2vw,32px)}
+.talk p{margin-top:8px;font-size:15.5px}
+.round{flex:none;width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff}
+.round:hover{transform:rotate(45deg)}
+.round svg{width:24px;height:24px}
+.icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.icons a,.icons div{background:var(--tile);border-radius:18px;min-height:76px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--accink);text-decoration:none;font-weight:600;font-size:15px;padding:10px}
+.icons a:hover{background:var(--pink)}
+.icons svg{width:24px;height:24px;flex:none}
+
+/* poster band */
+.poster{position:relative;background:var(--tile);border-block:1px solid var(--acc);overflow:hidden;margin-top:16px}
+.waves{display:block;width:100%;height:clamp(150px,26vh,280px);touch-action:pan-y}
+.waves path{fill:none;stroke:var(--acc);stroke-width:1.1;vector-effect:non-scaling-stroke}
+.strip{border-block:1px solid var(--acc);overflow:hidden;padding:6px 0;background:var(--bg)}
+.strip .ticker{animation-duration:60s}
+.strip .ticker span{font:500 13.5px/1 var(--fb);color:var(--accink);opacity:1;padding-right:24px;letter-spacing:0}
+.strip .ticker span::after{margin-left:24px;font-size:10px}
+.strip.rev .ticker{animation-direction:reverse}
+.giant{font:clamp(56px,13.6vw,240px)/.82 var(--fd);text-transform:uppercase;color:var(--ink);display:flex;justify-content:center;align-items:center;gap:.12em;padding:.1em 0 .04em;white-space:nowrap;margin:0;letter-spacing:-.01em}
+.giant i{font-style:normal;font-size:.3em;color:var(--acc)}
+
+/* about over a converging floor */
+.about{position:relative;overflow:hidden;padding-bottom:0}
+.about::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 64px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 50% 0/64px 100%;opacity:.7;pointer-events:none}
+.box{position:relative;max-width:1080px;margin:0 auto;background:var(--bg);border:1.5px solid var(--ink)}
+.box>p:first-child{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:4px}
+.box .in{padding:clamp(22px,4vw,48px)}
+.box .say{font:500 clamp(21px,2.2vw,28px)/1.4 var(--fh);letter-spacing:-.02em}
+.box .say b{color:var(--accink);font-weight:700}
+.path-h{font-size:clamp(22px,2.4vw,30px);margin:clamp(32px,4vw,48px) 0 26px}
+.stations{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.stations::before{content:"";position:absolute;left:0;right:8%;top:16px;height:3px;background:var(--acc);border-radius:3px;transform-origin:left;transform:scaleX(var(--drawn,1))}
+.st{position:relative;padding-right:18px}
+.dot{width:34px;height:34px;margin-bottom:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc);color:var(--acc);display:grid;place-items:center}
+.dot svg{width:16px;height:16px}
+.st .yr{font-weight:600;font-size:14.5px;color:var(--accink)}
+.st h3{font-size:19px;margin:4px 0 6px}
+.st p{font-size:15px;line-height:1.45;color:var(--soft)}
+.floor{position:relative;height:clamp(220px,34vw,420px);perspective:520px;margin-top:clamp(40px,6vw,80px);display:flex;justify-content:center}
+.floor::before{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:200%;transform:rotateX(68deg);transform-origin:50% 100%;background:linear-gradient(var(--acc) 1.5px,transparent 1.5px) 0 0/100% 48px,linear-gradient(90deg,var(--acc) 1.5px,transparent 1.5px) 50% 0/48px 100%;opacity:.55}
+.arch{position:relative;align-self:flex-end;width:clamp(110px,13vw,170px);height:92%;background:var(--acc);border-radius:999px 999px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:clamp(48px,6vw,84px)/.86 var(--fd);color:var(--tile);text-decoration:none}
+
+/* Work: case studies on a tilted ring of curved cards with a ribbon around it. Scrolling turns the ring;
+   the card at the front has its details underneath. Without .on (reduced motion, very short windows) it is a plain grid. */
+.work{position:relative}
+/* the About grid fades into the Work stage colour, so the arch stands on the stage */
+.about::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(55%,360px);background:linear-gradient(color-mix(in srgb,var(--tile) 0%,transparent),var(--tile));pointer-events:none;z-index:1}
+.arch{z-index:2;will-change:transform,opacity;transform-origin:50% 100%}
+.orbit{transform-origin:50% 45%}
+.wtitle{will-change:transform}
+.stage{background:linear-gradient(var(--tile),color-mix(in srgb,var(--pink) 42%,var(--tile)));padding:88px max(5vw,16px) 48px}
+.wtitle h2{font:clamp(40px,5vw,72px)/.9 var(--fd);letter-spacing:0;text-transform:uppercase}
+.wtitle p{font-size:15px;color:var(--ink);margin-top:10px;max-width:38ch}
+.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px 20px;margin-top:28px}
+.orbit,.wnav{display:none}
+.pic{display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:var(--bg)}
+.pic img,.face img{width:100%;height:100%;object-fit:cover;display:block}
+.type{display:flex;flex-direction:column;justify-content:space-between;padding:18px;background:var(--acc);color:#fff}
+.type b{font:72px/.9 var(--fd)}
+.type span{font-size:15px;line-height:1.3;font-weight:500}
+.type.alt{background:var(--bg);color:var(--ink)}
+.card .body{padding-top:14px}
+.card .meta{color:var(--ink)}
+.card h3{margin:2px 0 6px;font-size:24px}
+.card p{font-size:15.5px;line-height:1.45}
+.card a.more,.card .nda{display:inline-flex;min-height:44px;align-items:center;font-weight:600;color:var(--ink);font-size:15.5px}
+.card a.more{text-decoration:underline;text-underline-offset:4px}
+.work.on{height:600svh}
+.on .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;padding:76px max(5vw,16px) 18px}
+.on .orbit{display:block;flex:1;position:relative}
+.orbit div{position:absolute}
+.ring,.rc,.rib{left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.orbit .ring{left:50%;top:45%;will-change:transform}
+.rc{transition:transform .35s;cursor:pointer}
+.rc:hover{transform:scale3d(1.03,1.09,1.03)}
+.s{overflow:hidden}
+.s.f{backface-visibility:hidden}
+.orbit .face{top:0;height:100%;overflow:hidden;aspect-ratio:auto}
+.rib{pointer-events:none}
+.rib .s.f{background:#fff;color:var(--acc)}
+.rib .s.b{background:color-mix(in srgb,var(--pink) 35%,#fff)}
+.rib .w{top:0;height:100%;display:flex;align-items:center;justify-content:space-around;font-family:var(--fh);font-weight:700;white-space:nowrap}
+.on .caps{grid-template-columns:minmax(0,1fr);margin:0;gap:0;text-align:center;justify-items:center;align-items:start;position:relative;z-index:1}
+.on .card{grid-area:1/1;max-width:640px;opacity:0;visibility:hidden}
+.on .card.act{opacity:1;visibility:visible;transition:opacity .3s}
+.on .card .pic{display:none}
+.on .wnav{display:flex;justify-content:center;align-items:center;gap:14px;font-weight:600;font-size:15px;position:relative;z-index:1}
+.wnav button{width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:600 20px/1 var(--fb);cursor:pointer}
+.wnav button:disabled{opacity:.3;cursor:default}
+.wnav button:focus-visible{border-radius:50%}
+.wnav span{min-width:3.4em;text-align:center}
+@media(min-width:900px){.on .wtitle{position:absolute;left:max(5vw,16px);top:84px;z-index:1}.on .wtitle p{max-width:26ch}}
+@media(max-width:700px){.on .card p:not(.meta){font-size:14.5px}.on .card h3{font-size:21px}}
+@media(max-height:760px){.on .wtitle p{display:none}.on .card .body{padding-top:4px}}
+
+/* skills bento */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.skills .tile{display:grid;gap:14px;align-content:start}
+.skills .tile:first-child{background:var(--acc);color:#fff}
+.skills .tile:first-child .chip{border-color:#fff;color:#fff}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.dhead{font:clamp(56px,9vw,140px)/.85 var(--fd);text-transform:uppercase;letter-spacing:0}
+
+/* lead */
+.leadb{background:var(--tile)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px)}
+.principles{display:grid;gap:0;border-top:1.5px solid var(--ink)}
+.pr{padding:18px 0;border-bottom:1px solid var(--acc)}
+.pr p{color:var(--soft);margin-top:4px}
+
+/* experience */
+.xp{margin-top:36px;border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.row .when{font:clamp(30px,3vw,44px)/.95 var(--fd);color:var(--acc)}
+.row .when small{display:block;font:500 14px/1.4 var(--fb);color:var(--soft);margin-top:8px}
+.row>div>p{color:var(--soft);margin-top:6px}
+.hl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.hl li{position:relative;padding-left:20px;color:var(--soft);font-size:15.5px;line-height:1.5}
+.hl li::before{content:"✦";position:absolute;left:0;top:0;color:var(--acc);font-size:12px}
+.hl b{color:var(--ink);font-weight:600}
+.edu{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.edu div{background:var(--tile);border-radius:18px;padding:18px;font-size:15px}
+.edu b{display:block;font-family:var(--fh)}
+
+/* contact */
+.contact{background:var(--pink);color:var(--ink);overflow:hidden;padding-inline:0}
+.contact .wrap{padding-inline:max(5vw,16px)}
+.contact .ticker span{font:clamp(70px,13vw,200px)/1 var(--fd);color:var(--ink);opacity:1;text-transform:uppercase;padding-right:.3em;letter-spacing:0}
+.contact .ticker span::after{color:var(--acc);font-size:.3em;margin-left:.3em}
+.contact .lede{color:var(--ink);margin-top:10px}
+.ways{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:28px;font-size:19px;font-weight:500}
+.ways span{display:block;font-size:14px;color:var(--ink);font-weight:500}
+.ways a{color:var(--ink)}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;max-width:1240px;margin:0 auto}
+
+@media(max-width:1000px){
+.bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+.col{display:contents}
+.intro{order:1;min-height:0}.photo{order:2}.builds{order:3;grid-column:1/-1}.impact{order:4}.offer{order:5}.stats{order:6}.marq{order:7;grid-column:1/-1}.talk{order:8}.icons{order:9}
+.avail span{display:none}
+.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+.head,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+.bento{grid-template-columns:minmax(0,1fr)}
+.builds,.marq{grid-column:auto}
+.intro .top{position:static;padding-bottom:20px}
+.links{gap:14px}.links a{font-size:14px}.avail{display:none!important}
+.skills,.edu{grid-template-columns:minmax(0,1fr)}
+.row{grid-template-columns:minmax(0,1fr);gap:6px}
+.stations{grid-template-columns:minmax(0,1fr);gap:22px}
+.stations::before{left:16px;right:auto;top:10px;bottom:10px;width:3px;height:auto;transform-origin:top;transform:scaleY(var(--drawn,1))}
+.st{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;padding:0}
+.dot{margin:0}
+.bar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.8em;font-size:14.5px}}
+@media(max-width:420px){.links a:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.ticker,.stats .big{animation:none}
+.btn:hover,.round:hover{transform:none}
+.words{font-weight:500}}
+
+/* case study pages */
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--cobalt);text-decoration:none}
+.more:hover{text-decoration:underline}
+.cs[hidden],main>section[hidden]{display:none!important}
+.cs h1:focus{outline:none}
+.cs-top{background:var(--mainbg)}
+.back{display:inline-flex;min-height:44px;align-items:center;font-weight:600;text-decoration:none;color:var(--ink)}
+.cs-top h1{margin:10px 0 16px}
+.cs-top .lede{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin:28px 0 0}
+.facts div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.facts dt{font-size:14px;font-weight:600;color:var(--soft)}
+.facts dd{margin:4px 0 0;font-weight:500}
+.cs-body .wrap{max-width:1040px}
+.cs-body section{padding-block:clamp(24px,3vw,40px);border-bottom:1px solid var(--line)}
+.cs-body section:last-of-type{border-bottom:0}
+.cs-body h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+.cs-body section>p{color:var(--soft);max-width:68ch}
+.cs-body .sub{margin:24px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:18px}
+.cards.two{grid-template-columns:repeat(auto-fit,minmax(18em,1fr))}
+.cards>div{background:var(--panel);border-radius:16px;padding:18px}
+.cards p{color:var(--soft);font-size:15.5px;margin-top:6px}
+.quote{margin:26px 0 0;padding:22px 26px;border-left:6px solid var(--main);background:var(--mainbg);border-radius:0 16px 16px 0;font-family:var(--fh);font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.3}
+.quote span{display:block;font:500 14px/1.4 var(--fb);color:var(--soft);margin-top:10px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.split p{color:var(--soft)}
+.berg{list-style:none;margin:0;padding:0;display:grid;gap:6px;justify-items:center}
+.berg li{width:var(--w);background:color-mix(in srgb,var(--main) calc(40% + var(--w) * .6),#2b0f1e);color:#fff;text-align:center;padding:12px 10px;font-weight:600;border-radius:10px}
+.berg li:first-child{background:var(--mainbg);color:#2b0f1e}
+.steps{margin:14px 0 0;padding-left:22px;display:grid;gap:10px}
+.steps li{padding-left:6px}
+.note{margin-top:18px;font-size:15.5px}
+.wins{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.wins li{border-top:4px solid var(--main);padding-top:12px;color:var(--soft);font-size:15.5px}
+.wins b{display:block;color:var(--ink);font-family:var(--fh);font-size:19px;margin-bottom:4px}
+.big{font-family:var(--fh);font-size:clamp(19px,2vw,23px);font-weight:600;line-height:1.45;color:var(--ink)!important;max-width:60ch}
+.phases{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:ph}
+.phases>li{background:var(--panel);border-radius:16px;padding:18px;border-top:6px solid var(--main)}
+.phases b{font-size:14px;color:var(--soft)}
+.phases h3{margin:4px 0 8px}
+.phases ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+.phases ul li{margin:4px 0}
+.big-chips .chip{font-size:15px;padding:8px 14px}
+.hmw{margin-top:22px;font-family:var(--fh);font-size:clamp(21px,2.6vw,28px);font-weight:700;color:var(--ink)!important;line-height:1.25}
+.gantt{margin-top:14px;display:grid;gap:8px}
+.gl{display:flex;justify-content:space-between;font-size:13.5px;color:var(--soft);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:6px}
+.gr{position:relative;height:40px;background:var(--panel);border-radius:10px}
+.gr b{position:absolute;top:4px;bottom:4px;left:var(--a);width:calc(var(--b) - var(--a));background:var(--main);color:#2b0f1e;border-radius:8px;font-size:13.5px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list{margin:14px 0 0;padding-left:20px;color:var(--soft)}
+.list li{margin:6px 0}
+.quotes{display:grid;gap:12px}
+.quotes blockquote{margin:0;padding:18px 20px;background:var(--mainbg);border-radius:16px;font-family:var(--fh);font-weight:700;font-size:19px;line-height:1.3}
+.process{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.process li{background:var(--panel);border-radius:14px;padding:16px;font-size:15px;color:var(--soft);position:relative}
+.process b{display:block;color:var(--ink);font-family:var(--fh);font-size:18px;margin-bottom:6px}
+.pairs{width:100%;border-collapse:collapse;margin-top:16px;font-size:15.5px}
+.pairs th{text-align:left;font-size:14px;color:var(--soft);padding:10px 12px;border-bottom:2px solid var(--line)}
+.pairs td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.pairs td:first-child{color:var(--soft)}
+.cs-next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px}
+.cs-next a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
+.cs-next a:last-child{background:var(--main);border-color:var(--main);color:#2b0f1e}
+.earlier a{display:block;color:inherit;text-decoration:none;height:100%}
+#dl-msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);margin:0;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;z-index:50}
+#dl-msg:empty{display:none}
+.earlier .thumb{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:14px;background:var(--panel)}
+.shot{margin:22px 0 0}
+.shot img{display:block;width:100%;height:auto;border-radius:16px;background:var(--panel)}
+.shot figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.shot.cover{margin:0 0 8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:18px}
+.shots .shot{margin:0}
+.tall{max-height:min(80vh,820px);overflow:auto;border-radius:16px;border:1px solid var(--line)}
+.tall img{border-radius:0}
+.anims img{border-radius:50%;background:none}
+.piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(18px,3vw,40px);align-items:start;padding-block:clamp(20px,3vw,32px);border-top:1px solid var(--line)}
+.piece:first-of-type{border-top:0}
+.piece p{color:var(--soft);margin-top:6px}
+.piece .shots{margin-top:0}
+@media (max-width:720px){.piece{grid-template-columns:minmax(0,1fr)}}
+.earlier>div:hover{border-color:var(--main)}
+@media(max-width:900px){.split,.phases{grid-template-columns:minmax(0,1fr)}.process{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.process{grid-template-columns:minmax(0,1fr)}.gr b{font-size:12.5px}}
+
+/* hero: she holds a laptop showing this page; scrolling zooms into its screen until the real page takes over */
+.hero{position:relative;z-index:30;height:calc(100svh + 170vh);margin-bottom:-100svh}
+.hero .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(55% 75% at 68% 58%,#f8e8de,#f3e2d8 62%,#efded4)}
+.hhead{position:absolute;z-index:3;top:0;left:0;right:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hero.done{pointer-events:none}
+.hero.done .stick{display:none}
+.hz{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:2vw;padding:56px max(5vw,16px) 0;transform-origin:0 0}
+.hintro{padding-bottom:4vh}
+.hintro .hk{font-size:15px;font-weight:600;color:var(--accink)}
+.hintro .ht{font:700 clamp(42px,5.4vw,80px)/.98 var(--fh);letter-spacing:-.04em;color:var(--ink);margin-top:12px}
+.hintro .hs{margin-top:18px;font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:30ch}
+.hhint{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:15px;font-weight:600;color:var(--ink)}
+.hhint svg{animation:hnudge 1.6s ease-in-out infinite}
+@keyframes hnudge{50%{transform:translateY(5px)}}
+.hstage{position:relative;align-self:end;justify-self:center;width:min(100%,88vh,720px);aspect-ratio:1}
+.hwho{position:absolute;inset:0;cursor:pointer;touch-action:pan-y}
+.hbob{position:absolute;inset:0;transform-origin:50% 90%}
+.hbob.hop{animation:hhop .7s cubic-bezier(.3,.7,.3,1)}
+@keyframes hhop{20%{transform:translateY(-5%) rotate(-3deg)}45%{transform:rotate(2.5deg)}65%{transform:translateY(-2%) rotate(-1.5deg)}}
+.hset{position:absolute;inset:0;transition:opacity .22s ease}
+.hset.off{opacity:0}
+.hbob img{position:absolute;inset:0;display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.hscreen{position:absolute;z-index:1;left:27.1%;top:55.3%;width:44.6%;height:27.4%;background:var(--bg);overflow:hidden;border-radius:.4%}
+.hmini{position:absolute;transform-origin:0 0;background:var(--bg);overflow:hidden;pointer-events:none}
+.hmini>header{visibility:hidden;position:relative;background:var(--bg);border-bottom:1px solid var(--line)}
+.hero.flat{height:auto;margin-bottom:0}
+.hero.flat .stick{position:relative}
+@media(max-width:760px){
+.hz{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding-top:max(80px,10vh);gap:0}
+.hintro{text-align:center;padding:0}
+.hintro .ht{margin-top:6px}
+.hintro .hs{margin:10px auto 0}
+.hhint{display:none}
+.hstage{width:min(100%,62vh)}}
+</style>
+</head>
+<body>
+<section class="hero" id="hero" aria-label="Welcome">
+<div class="stick">
+<header class="hhead"><nav aria-label="Quick links">
+<a class="mono" href="#top" aria-label="Shayla Wyche, home">SW</a>
+<div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#resume">Experience</a><a href="#contact">Contact</a></div>
+<div class="avail"><span>Based in New York</span><a href="#contact">Say hello</a></div>
+</nav></header>
+<div class="hz" id="hz">
+<div class="hintro" id="hintro">
+<p class="hk">Shayla Wyche · Product</p>
+<p class="ht">Step into my laptop.</p>
+<p class="hs">I turn messy data into products people trust and actually use. My portfolio is on the screen.</p>
+<span class="hhint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Scroll to zoom in</span>
+</div>
+<div class="hstage">
+<div class="hwho" id="hwho" role="img" aria-label="Illustrated Shayla with long wavy hair and crescent moon earrings, holding an open laptop that shows this portfolio. She turns to look at your cursor." tabindex="0">
+<div class="hbob" id="hbob">
+<img id="hpic" src="turn/c000.webp" alt="" width="640" height="640" draggable="false">
+<div class="hscreen" id="hscreen"></div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<header><nav aria-label="Main">
+<a class="mono" href="#top" aria-label="Shayla Wyche, home">SW</a>
+<div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#resume">Experience</a><a href="#contact">Contact</a></div>
+<div class="avail"><span>Based in New York</span><a href="#contact">Say hello</a></div>
+</nav></header>
+
+<main id="top">
+<section class="bento" aria-label="Introduction">
+<div class="col">
+<div class="tile intro">
+<div class="top"><span class="pill">Portfolio 2026</span></div>
+<h1><span>Hi, I'm</span><span>Shayla Wyche</span></h1>
+<p class="sub">I design, prototype and ship data and AI platforms for financial services.</p>
+<div class="btns"><a class="btn solid" href="#work">See my work</a><a class="btn" href="Shayla-Wyche-Resume.pdf" download data-resume>Download resume</a></div>
+</div>
+<div class="tile offer grow">
+<h2>What I offer</h2>
+<ul class="words" id="words">
+<li>Data product strategy</li>
+<li>AI and LLM features</li>
+<li>Platform roadmaps</li>
+<li>Claude Code prototypes</li>
+<li>Governance and lineage</li>
+<li>Semantic search</li>
+<li>Adoption programs</li>
+<li>Executive decision docs</li>
+<li>Design systems</li>
+<li>Team leadership</li>
+<li>Composed demeanor</li>
+<li>Positive attitude</li>
+</ul>
+</div>
+</div>
+
+<div class="col">
+<figure class="tile photo" style="margin:0"><img src="shayla.jpg" alt="Shayla Wyche smiling" width="640" height="640"><span>Hi, let's work together!</span></figure>
+<div class="tile marq" aria-label="Where I've worked and studied, and the tools I use"><div class="ticker" aria-hidden="true"><span>JPMorganChase</span><span>NIQ / MRI-Simmons</span><span>MIT IDSS</span><span>Springboard</span><span>School of Visual Arts</span><span>Claude Code</span><span>Azure OpenAI</span><span>AWS</span><span>DataHub</span><span>Tableau</span><span>Figma</span><span>JPMorganChase</span><span>NIQ / MRI-Simmons</span><span>MIT IDSS</span><span>Springboard</span><span>School of Visual Arts</span><span>Claude Code</span><span>Azure OpenAI</span><span>AWS</span><span>DataHub</span><span>Tableau</span><span>Figma</span></div></div>
+<div class="tile stats grow">
+<div><span class="k">Years across product and UX</span><b class="big">8+</b></div>
+<div class="two">
+<div><b>118<small>h</small> → 65<small>h</small></b><span>hours of discovery work across 3 data products</span></div>
+<div><b>71%</b><span>discovery cut targeted once lineage integrations land</span></div>
+</div>
+</div>
+</div>
+
+<div class="col">
+<div class="tile builds">
+<div class="th"><h2>Claude Code builds</h2><span class="pill">3 live</span></div>
+<div class="thumbs">
+<a class="thumb t-sn" href="#shelfnote" aria-label="Shelfnote case study, live prototype"><svg viewBox="0 0 120 160" aria-hidden="true"><rect x="14" y="18" width="42" height="86" rx="8" fill="#f4f7f2"/><rect x="19" y="26" width="32" height="12" rx="3" fill="#2456e6"/><g fill="#5d8f5f"><rect x="19" y="44" width="14" height="14" rx="3"/><rect x="37" y="44" width="14" height="14" rx="3"/><rect x="19" y="62" width="14" height="14" rx="3"/><rect x="37" y="62" width="14" height="14" rx="3"/></g><rect x="62" y="30" width="46" height="62" rx="6" fill="#fff"/><path d="M85 70c-10-4-12-14-6-22 6 6 8 14 6 22zm0 0c8-4 12-12 8-20-6 4-9 12-8 20z" fill="#5d8f5f"/><path d="M77 70h16l-2 14H79z" fill="#c8693f"/></svg><b>Shelfnote<small class="live">Live</small></b></a>
+<a class="thumb t-si" href="#spend-insights" aria-label="Spend Insights case study, live prototype"><svg viewBox="0 0 120 160" aria-hidden="true"><rect width="120" height="18" fill="#fff"/><rect y="18" width="120" height="1" fill="#e3e5ee"/><rect x="8" y="4" width="10" height="10" rx="3" fill="#5b5ef0"/><path d="M10.5 11l2.5-2.5 1.5 1.5 2-2.5" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="7" width="30" height="4" rx="2" fill="#141a2e"/><rect x="10" y="25" width="48" height="24" rx="5" fill="#fff" stroke="#e3e5ee"/><rect x="15" y="30" width="20" height="3" rx="1.5" fill="#9aa0b4"/><rect x="15" y="37" width="32" height="6" rx="2" fill="#141a2e"/><rect x="62" y="25" width="48" height="24" rx="5" fill="#fff" stroke="#e3e5ee"/><rect x="67" y="30" width="22" height="3" rx="1.5" fill="#9aa0b4"/><rect x="67" y="37" width="14" height="6" rx="2" fill="#141a2e"/><rect x="10" y="55" width="100" height="62" rx="5" fill="#fff" stroke="#e3e5ee"/><rect x="16" y="61" width="30" height="3.5" rx="1.75" fill="#141a2e"/><g fill="#6366f1"><rect x="18" y="84" width="10" height="26" rx="1.5"/><rect x="32" y="80" width="10" height="30" rx="1.5"/><rect x="46" y="72" width="10" height="38" rx="1.5"/><rect x="60" y="87" width="10" height="23" rx="1.5"/><rect x="74" y="81" width="10" height="29" rx="1.5"/></g><rect x="88" y="76" width="10" height="34" rx="1.5" fill="#4338ca"/><path d="M16 80H104" stroke="#141a2e" stroke-width=".7" stroke-dasharray="2 2" opacity=".55"/><rect x="16" y="110" width="88" height=".8" fill="#d5d8e3"/></svg><b>Spend Insights<small class="live">Live</small></b></a>
+<a class="thumb t-ph" href="#product-insights" aria-label="Product Hub case study, live prototype"><svg viewBox="0 0 120 160" aria-hidden="true"><defs><linearGradient id="phg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2bb3d9"/><stop offset="1" stop-color="#00897b"/></linearGradient></defs><rect width="120" height="20" fill="#0b1f33"/><rect x="8" y="5" width="10" height="10" rx="3" fill="url(#phg)"/><path d="M11 12.5v-2M13 12.5v-4M15 12.5v-3" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><rect x="22" y="8" width="34" height="4" rx="2" fill="#fff"/><rect x="94" y="6" width="18" height="8" rx="2.5" fill="none" stroke="#3a4d62"/><rect x="10" y="26" width="14" height="3" rx="1.5" fill="#00897b"/><rect x="10" y="29.5" width="14" height="1" fill="#00897b"/><rect x="30" y="26" width="18" height="3" rx="1.5" fill="#8a97a3"/><rect x="54" y="26" width="16" height="3" rx="1.5" fill="#8a97a3"/><rect x="10" y="36" width="100" height="81" rx="5" fill="#fff" stroke="#dfe4e8"/><rect x="16" y="42" width="30" height="3.5" rx="1.75" fill="#0b1f33"/><g fill="#00897b"><rect x="38" y="52" width="64" height="6" rx="1"/><rect x="38" y="62" width="59" height="6" rx="1"/><rect x="38" y="72" width="54" height="6" rx="1"/><rect x="38" y="85" width="43" height="6" rx="1"/><rect x="38" y="95" width="36" height="6" rx="1"/><rect x="38" y="105" width="34" height="6" rx="1"/></g><g fill="#c5ccd3"><rect x="16" y="53.5" width="16" height="3" rx="1.5"/><rect x="16" y="63.5" width="14" height="3" rx="1.5"/><rect x="16" y="73.5" width="17" height="3" rx="1.5"/><rect x="16" y="86.5" width="13" height="3" rx="1.5"/><rect x="16" y="96.5" width="16" height="3" rx="1.5"/><rect x="16" y="106.5" width="14" height="3" rx="1.5"/></g><rect x="38" y="79.6" width="1" height="4" fill="#d93a3a"/><rect x="42" y="80" width="18" height="3.2" rx="1.6" fill="#fbe1e1"/></svg><b>Product Hub<small class="live">Live</small></b></a>
+</div>
+<p class="tnote">Working prototypes I build to test workflows with real users before any production code.</p>
+<hr class="rule">
+<div class="impact">
+<div class="th"><h2>Impact</h2><span class="pill">AI data platforms</span></div>
+<div class="bars">
+<div class="bar"><span>Less discovery effort</span><i style="--v:45%"></i><b>45%</b></div>
+<div class="bar"><span>More automation</span><i style="--v:40%"></i><b>40%</b></div>
+<div class="bar"><span>Better data accuracy</span><i style="--v:30%"></i><b>30%</b></div>
+<div class="bar"><span>Planned adoption</span><i style="--v:86%"></i><b>86%</b></div>
+</div>
+</div>
+</div>
+<div class="tile talk grow">
+<div><h2>Let's build together</h2><p><a href="mailto:shaylawych@gmail.com">shaylawych@gmail.com</a></p></div>
+<a class="round" href="mailto:shaylawych@gmail.com" aria-label="Email Shayla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div>
+<div class="icons">
+<a href="Shayla-Wyche-Resume.pdf" download data-resume aria-label="Download resume PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Resume</a>
+<a href="#contact" aria-label="Contact details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>NYC</div>
+</div>
+</div>
+</section>
+<a class="nudge gone" id="nudge" href="#about" aria-label="Scroll to see more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+
+<section class="poster" aria-label="Product leader">
+<div class="strip"><div class="ticker" aria-hidden="true"><span>Data platforms</span><span>AI products</span><span>Governed data</span><span>Prototype first</span><span>Measure what changed</span><span>Adoption is a product</span><span>Based in New York</span><span>Data platforms</span><span>AI products</span><span>Governed data</span><span>Prototype first</span><span>Measure what changed</span><span>Adoption is a product</span><span>Based in New York</span></div></div>
+<svg class="waves" id="waves" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="strip rev"><div class="ticker" aria-hidden="true"><span>Claude Code</span><span>LLM and RAG</span><span>Semantic search</span><span>Lineage</span><span>Master Data Management</span><span>People leadership</span><span>Claude Code</span><span>LLM and RAG</span><span>Semantic search</span><span>Lineage</span><span>Master Data Management</span><span>People leadership</span></div></div>
+<p class="giant" aria-hidden="true">Product<i>✦</i>Leader</p>
+<div class="strip"><div class="ticker" aria-hidden="true"><span>Banks</span><span>Fintech</span><span>Startups</span><span>Enterprise data</span><span>Financial services</span><span>Banks</span><span>Fintech</span><span>Startups</span><span>Enterprise data</span><span>Financial services</span></div></div>
+</section>
+
+<section class="band about" id="about" aria-labelledby="about-h">
+<div class="box">
+<p id="about-h">About</p>
+<div class="in">
+<p class="say">I turn messy data and complex workflows into <b>governed, AI-assisted products</b> people actually adopt. I design the platform myself, test it in working code before engineering builds it, and measure what changed.</p>
+<h2 class="path-h">From visual design to AI data platforms</h2>
+<ol class="stations">
+<li class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 15.7A8 8 0 0 1 15 3z"/></svg></div><div><span class="yr">BFA, Animation</span><h3>Visual design</h3><p>School of Visual Arts. Where I learned to make complex things clear.</p></div></li>
+<li class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 15.7A8 8 0 0 1 15 3z"/></svg></div><div><span class="yr">2016 to 2021</span><h3>UX and UI design</h3><p>Dashboards and analytics tools for startups and nonprofits.</p></div></li>
+<li class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 15.7A8 8 0 0 1 15 3z"/></svg></div><div><span class="yr">2021 to 2026</span><h3>Data platforms</h3><p>NIQ / MRI-Simmons. People manager and product lead for the Catalyst analytics platform.</p></div></li>
+<li class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 15.7A8 8 0 0 1 15 3z"/></svg></div><div><span class="yr">2026 to now</span><h3>AI data products</h3><p>JPMorganChase. Card data platforms and AI-assisted data product tooling.</p></div></li>
+</ol>
+</div>
+</div>
+<div class="floor"><a class="arch" href="#work" aria-label="Go to work"><span>W</span><span>O</span><span>R</span><span>K</span></a></div>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-h">
+<div class="stage" id="stage">
+<div class="wtitle"><h2 id="work-h" class="vh">Selected work</h2></div>
+<div class="orbit" id="orbit" aria-hidden="true"></div>
+<div class="caps">
+
+<article class="card"><div class="pic type"><b>45%</b><span>less data discovery effort</span></div><div class="body"><p class="meta">JPMorganChase, 2026 to now</p><h3>AI-assisted data product platform</h3><p>Took a Claude Code hackathon prototype to an enterprise platform that turns analyst SQL into governed, reusable data product definitions. Discovery fell from 118 to 65 hours across 3 data products.</p><span class="nda">Case study on request</span></div></article>
+
+<article class="card"><div class="pic"><img src="img/dmt-card.jpg" alt="" width="545" height="341" loading="lazy"></div><div class="body"><p class="meta">NIQ / MRI-Simmons, 2 years</p><h3>Data Management Tool</h3><p>Led 5 engineers, a QA lead and a design lead to replace a manual pipeline with one workspace for compiling files, mapping data over time and running quality checks.</p><a class="more" href="#dmt">Read the case study →</a></div></article>
+
+<article class="card"><div class="pic"><img src="img/rai-assistant.jpg" alt="" width="1400" height="783" loading="lazy"></div><div class="body"><p class="meta">NIQ / MRI-Simmons, Catalyst platform</p><h3>RAI, an AI research assistant</h3><p>A retrieval-augmented assistant in the platform. Clients ask in plain language and get answers grounded in approved sources, with human escalation for edge cases.</p><a class="more" href="#rai">Read the case study →</a></div></article>
+
+<article class="card"><div class="pic"><img src="img/si-landing.jpg" alt="" width="1400" height="860" loading="lazy"></div><div class="body"><p class="meta">Claude Code prototype, 2026</p><h3>Spend Insights</h3><p>A private budgeting app that turns bank and card exports into a spending dashboard, budgets and alerts, all inside the browser. Built to test whether people trust automatic insights without handing over a bank login.</p><div class="links2"><a class="more" href="#spend-insights">Read the case study →</a><a class="more" href="https://claude.ai/artifact/5oXbMQ53khNQAc6NE78zCd">Try it live ↗</a></div></div></article>
+
+<article class="card"><div class="pic"><img src="img/pih-landing.jpg" alt="" width="1400" height="860" loading="lazy"></div><div class="body"><p class="meta">Claude Code prototype, 2026</p><h3>Product Insights Hub</h3><p>A product analytics tool that puts the funnel, retention and experiments next to customer feedback, so a team can see where users drop off and why. Claude groups the feedback into themes; every number shows its SQL.</p><div class="links2"><a class="more" href="#product-insights">Read the case study →</a><a class="more" href="https://claude.ai/artifact/Pw1mg9EQPrcZX5vZKyi47P">Try it live ↗</a></div></div></article>
+
+<article class="card"><div class="pic"><img src="img/sn-store.jpg" alt="" width="1400" height="860" loading="lazy"></div><div class="body"><p class="meta">Claude Code prototype, 2026</p><h3>Shelfnote</h3><p>Inventory and online listings for independent plant shops. Staff count stock on a phone, Claude drafts care-guide listings for new arrivals, and the owner approves and publishes the store. Built to show range beyond finance.</p><div class="links2"><a class="more" href="#shelfnote">Read the case study →</a><a class="more" href="https://claude.ai/artifact/WestEvgtiH38gGD1BwRbau">Try it live ↗</a></div></div></article>
+
+<article class="card"><div class="pic"><img src="img/ou-title.jpg" alt="" width="1400" height="788" loading="lazy"></div><div class="body"><p class="meta">Earlier design work, mobile app</p><h3>Order Up!</h3><p>Food delivery app concept helping undecided New Yorkers choose with confidence.</p><a class="more" href="#order-up">Read the case study →</a></div></article>
+
+<article class="card"><div class="pic"><img src="img/ve-home-posts.jpg" alt="" width="1200" height="1200" loading="lazy"></div><div class="body"><p class="meta">Earlier design work, web and mobile</p><h3>Venatus</h3><p>Social app that keeps gamers up to date with their community.</p><a class="more" href="#venatus">Read the case study →</a></div></article>
+
+<article class="card"><div class="pic"><img src="img/ui-spending.jpg" alt="" width="1400" height="1400" loading="lazy"></div><div class="body"><p class="meta">Earlier design work</p><h3>UI design</h3><p>Interface, brand and motion work, from a gallery website to packaging.</p><a class="more" href="#ui-design">See the work →</a></div></article>
+</div>
+<div class="wnav"><button type="button" id="w-prev" aria-label="Previous project">←</button><span id="w-count">1 of 9</span><button type="button" id="w-next" aria-label="Next project">→</button></div>
+</div>
+</section>
+
+<section class="band" id="skills" aria-labelledby="skills-h"><div class="wrap">
+<div class="head"><h2 class="dhead" id="skills-h">Skills</h2><p class="lede">Product leadership, platform design and hands-on AI prototyping, grounded in data and financial services.</p></div>
+<div class="skills">
+<div class="tile"><h3>Product leadership</h3><div class="chips"><span class="chip">People management</span><span class="chip">Product vision and roadmaps</span><span class="chip">Platform strategy</span><span class="chip">Business cases</span><span class="chip">Prioritization</span><span class="chip">PRDs and user stories</span><span class="chip">Executive communication</span><span class="chip">Stakeholder management</span><span class="chip">Mentoring PMs and designers</span></div></div>
+<div class="tile"><h3>Data and AI platforms</h3><div class="chips"><span class="chip">Data product lifecycle</span><span class="chip">Governed data products</span><span class="chip">LLM and RAG integration</span><span class="chip">Semantic search</span><span class="chip">ML enablement</span><span class="chip">Pipelines and APIs</span><span class="chip">Master Data Management</span><span class="chip">Lineage and observability</span><span class="chip">Data quality and governance</span></div></div>
+<div class="tile"><h3>Platform design</h3><div class="chips"><span class="chip">UX for data-dense tools</span><span class="chip">Information architecture</span><span class="chip">Design systems</span><span class="chip">Figma prototyping</span><span class="chip">User research</span><span class="chip">Usability testing</span></div></div>
+<div class="tile"><h3>Product engineering</h3><div class="chips"><span class="chip">Claude Code prototyping</span><span class="chip">AI-assisted development</span><span class="chip">Testing with users before production</span><span class="chip">Hackathon to product</span></div></div>
+<div class="tile"><h3>Analytics</h3><div class="chips"><span class="chip">Reporting modernization</span><span class="chip">BI tool evaluation</span><span class="chip">Dashboards and scorecards</span><span class="chip">KPI and OKR frameworks</span><span class="chip">Time-and-motion studies</span><span class="chip">Cost analysis</span></div></div>
+<div class="tile"><h3>Tools</h3><div class="chips"><span class="chip">Claude Code</span><span class="chip">AWS</span><span class="chip">Azure OpenAI</span><span class="chip">Azure Cognitive Search</span><span class="chip">Snowflake</span><span class="chip">DataHub</span><span class="chip">Tableau</span><span class="chip">Figma</span><span class="chip">Excel and PowerPoint</span></div></div>
+</div>
+</div></section>
+
+<section class="band leadb" id="leadership" aria-labelledby="lead-h"><div class="wrap cols">
+<div>
+<h2 class="dhead" id="lead-h">How I lead</h2>
+<p class="lede" style="margin-top:18px;color:var(--ink)">I was a people manager at NIQ / MRI-Simmons, I've led cross-functional teams through multi-year platform builds, and I've coached PMs and designers since 2023.</p>
+</div>
+<div class="principles">
+<div class="pr"><h3>Grow people, not dependence</h3><p>As a manager and mentor I review roadmaps, prototypes and PRDs with one goal: people make the next call without me.</p></div>
+<div class="pr"><h3>Show it working first</h3><p>A clickable prototype ends more debates than a deck. I build them in Claude Code and Figma so teams react to the real thing.</p></div>
+<div class="pr"><h3>Measure what changed</h3><p>I tie work to a number we agreed on up front, like hours saved or adoption rate, and run the study to prove it.</p></div>
+<div class="pr"><h3>Design is part of the job</h3><p>I owned the Catalyst design system end to end, so I can coach designers and give engineers precise specs.</p></div>
+<div class="pr"><h3>Adoption is a product</h3><p>Onboarding, office hours, guides and release notes get the same care as features, because unused platforms fail.</p></div>
+<div class="pr"><h3>Decisions, not decks</h3><p>I turn complex technical work into executive decision materials: options, trade-offs, dependencies, costs and a recommendation.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="resume" aria-labelledby="res-h"><div class="wrap">
+<div class="head"><h2 class="dhead" id="res-h">Experience</h2><div><p class="lede">Eight years across product and design, most recently leading data and AI platforms. The full resume is a two-page PDF.</p><div class="btns" style="margin-top:16px"><a class="btn solid" href="Shayla-Wyche-Resume.pdf" download data-resume>Download resume (PDF, 170 KB)</a></div></div></div>
+<div class="xp">
+<div class="row"><span class="when">2026 to now<small>May 2026 to present</small></span><div><h3>VP, Product Manager, Card Data Platforms · JPMorganChase</h3><p>I lead product for data platforms behind the card business, from AI-assisted tooling to reporting and governance.</p>
+<ul class="hl">
+<li><b>45% less discovery effort.</b> Took an AI-assisted data product platform from a Claude Code hackathon idea to enterprise use. A time-and-motion study across 3 data products measured 118 hours falling to 65, with 71% targeted once lineage integrations land.</li>
+<li><b>AI in the analyst workflow.</b> Prioritized LLM-based SQL parsing and naming, automated metadata lookup, join inference and lineage integration.</li>
+<li><b>Adoption as a product.</b> Built the enablement program end to end (onboarding, office hours, guides, release notes, adoption dashboards), working toward a planned 86% adoption rate.</li>
+<li><b>Prototype first.</b> I build working prototypes in Claude Code to test workflows with users before engineering commits production code.</li>
+<li><b>New data products.</b> Own a customer feedback data product from concept: vision, PRD and roadmap for a centralized, governed source of satisfaction trends.</li>
+<li><b>Reporting modernization.</b> Lead card partner reporting: requirements, scorecards, cost analyses and a BI tooling evaluation, on one reusable framework that replaced partner-specific builds.</li>
+<li><b>Platform governance.</b> Partner with Technology and Architecture on lineage, observability and certification readiness, and turn trade-offs into executive decisions.</li>
+</ul></div></div>
+<div class="row"><span class="when">2021 to 2026<small>August 2021 to April 2026</small></span><div><h3>Senior Product Manager, Data Platforms · NIQ / MRI-Simmons</h3><p>People manager for the product team and owner of Catalyst, an AI-enhanced analytics and data management platform for enterprise clients.</p>
+<ul class="hl">
+<li><b>40% more automation, 30% better accuracy.</b> Shipped AI tagging and semantic search on Azure OpenAI and Cognitive Search. Tagging that took weeks now takes hours.</li>
+<li><b>RAI, an AI research assistant.</b> Led a retrieval-augmented assistant that answers client questions about research data with cited, explainable answers. <a href="#rai">Case study</a></li>
+<li><b>Data Management Tool.</b> Led 5 engineers, a QA lead and a design lead through a 2-year replacement of the legacy data pipeline. <a href="#dmt">Case study</a></li>
+<li><b>Data foundations.</b> Modernized the Master Data Management framework and partnered with engineering and data science on pipelines, APIs and ML enrichment across AWS and Azure.</li>
+<li><b>Design system owner.</b> Built the Catalyst component library and trained engineers and stakeholders to use it consistently.</li>
+<li><b>Faster delivery.</b> Set KPIs and OKRs for the platform and added sprint metrics and feedback loops that raised release velocity.</li>
+</ul></div></div>
+<div class="row"><span class="when">2023 to now<small>March 2023 to present</small></span><div><h3>Product Designer and Product Manager Mentor</h3><p>I mentor product designers and product managers on AI-assisted discovery, data visualization and experimentation, and review their roadmaps, prototypes and PRDs.</p></div></div>
+<div class="row"><span class="when">2016 to 2021<small>May 2016 to July 2021</small></span><div><h3>Graphic and UX/UI Designer</h3><p>Designed dashboards, internal analytics tools and reporting interfaces for startups and nonprofits, helping non-technical teams read complex data faster. <a href="#work">See earlier design work</a></p></div></div>
+</div>
+<div class="edu">
+<div><b>MIT IDSS</b>Data Science and Machine Learning: Making Data-Driven Decisions</div>
+<div><b>Springboard</b>UI/UX Career Track, 9 months course completed in 6</div>
+<div><b>School of Visual Arts</b>BFA, Animation</div>
+</div>
+</div></section>
+
+<section class="band contact" id="contact" aria-labelledby="c-h">
+<div class="ticker" aria-hidden="true"><span>Let's talk</span><span>Let's talk</span><span>Let's talk</span><span>Let's talk</span></div>
+<div class="wrap">
+<h2 id="c-h">Building something new?</h2>
+<p class="lede">I've worked with big teams and startups alike. I'd love to hear what you're working on.</p>
+<div class="ways">
+<div><span>Email</span><a href="mailto:shaylawych@gmail.com">shaylawych@gmail.com</a></div>
+<div><span>Resume</span><a href="Shayla-Wyche-Resume.pdf" download data-resume>Download PDF</a></div>
+<div><span>Based in</span>New York, NY</div>
+</div>
+</div></section>
+<article class="cs" id="dmt" hidden aria-labelledby="dmt-h">
+<header class="band cs-top"><div class="wrap">
+<a class="back" href="#work">← Back to work</a>
+<p class="meta">NIQ / MRI-Simmons · Internal data platform</p>
+<h1 id="dmt-h">Data Management Tool</h1>
+<p class="lede">I led the overhaul of a legacy data processing pipeline, replacing a patchwork of tools with one workspace that centralized the work, cut manual errors and scaled across teams.</p>
+<dl class="facts"><div><dt>My role</dt><dd>Senior Product Manager</dd></div><div><dt>Timeline</dt><dd>2 years, MVP to rollout</dd></div><div><dt>Team</dt><dd>PM (me), 5 engineers, QA lead, design lead, data operations</dd></div><div><dt>Product</dt><dd>Internal data management system</dd></div></dl>
+</div></header>
+<div class="band cs-body"><div class="wrap">
+<section><h2>The problem</h2>
+<p>The data pipeline was manual, slow and split across many tools, so every study took far too long to go from survey to publication.</p>
+<div class="cards">
+<div><h3>Late quality control</h3><p>Issues weren't caught until late in the process, so problems compounded downstream.</p></div>
+<div><h3>Messy handoffs</h3><p>Unclear ownership between teams created bottlenecks and rework.</p></div>
+<div><h3>Outdated tools</h3><p>No central audit trail, so changes were hard to track and errors hard to diagnose.</p></div>
+<div><h3>Fixes after publishing</h3><p>Corrections often landed after data reached clients, costing trust and time.</p></div>
+</div>
+<blockquote class="quote">"It felt like we were preparing a 5-course meal using a campfire and a butter knife."<span>A member of the data team</span></blockquote>
+</section>
+<section class="split"><div><h2>What sat under the surface</h2><p>The visible struggle was only the top layer. Beneath it were tools, ambition, resourcing and planning gaps that the new platform had to address together.</p></div>
+<ol class="berg"><li style="--w:46%">Visible struggle</li><li style="--w:62%">Poor tools</li><li style="--w:76%">High ambition</li><li style="--w:88%">Resource mismatch</li><li style="--w:100%">Process and planning gaps</li></ol>
+</section>
+<section><h2>Discovery</h2>
+<div class="cards">
+<div><h3>Team interviews</h3><p>Production, research and methodology teams described the work first-hand.</p></div>
+<div><h3>Support ticket audit</h3><p>Historical tickets showed which problems kept coming back.</p></div>
+<div><h3>Pipeline mapping</h3><p>I mapped every step from survey collection to tabulation to the client insights platform.</p></div>
+<div><h3>Workflow walkthroughs</h3><p>Sitting with users through the existing workflow showed where time was lost.</p></div>
+</div>
+<p class="note">Top pain points: no single source of truth, no way to preview or check data before publishing, and validation that relied on tribal knowledge.</p>
+</section>
+<section><h2>Goals</h2>
+<ol class="steps">
+<li>Centralize data editing and tracking in one interface</li>
+<li>Make every change auditable with logs, approvals and versioning</li>
+<li>Keep trends consistent across studies with persistent IDs</li>
+<li>Streamline data dictionary management with templates and automation</li>
+</ol></section>
+<section><h2>What we built</h2>
+<p>A centralized workspace where teams could:</p>
+<div class="cards">
+<div><h3>Organize and compile files</h3><p>Manage and compile data files in one place instead of several tools.</p></div>
+<div><h3>Map data across time</h3><p>Track trends and changes across study waves with persistent IDs.</p></div>
+<div><h3>Check quality early</h3><p>Run validations and quality checks inside the tool, before anything ships.</p></div>
+</div>
+<figure class="shot"><img src="img/dmt-workshop.jpg" alt="The Workshop in the MDM tool: a 2021 Spring MRI release dictionary at version 5. A category tree on the left, answer options with warning flags in the middle, an expression builder with AND, OR and NOT operators, and a definition type picker on the right" width="1400" height="791" loading="lazy"><figcaption>The Workshop: browse the release dictionary, build expressions from answer options and file them as definitions, with flags on anything that needs a look</figcaption></figure>
+<figure class="shot"><img src="img/dmt-review.jpg" alt="The Review screen: filters for datapoints added, labels changed and footnotes changed, tabs for template info, persistent ID and preview each marked with an error flag, answer box details with one flagged row and its error note, and Reject and Approve buttons" width="1400" height="804" loading="lazy"><figcaption>Review: every change is filtered by type, errors are flagged with a note, and a version is approved or rejected before it's sent</figcaption></figure>
+</section>
+<section class="split"><div><h2>Mapping data over time</h2><p>The release dictionary is where a study's datapoints get their persistent IDs, so a brand or category in this year's study lines up with the same one in earlier waves.</p>
+<ul class="list"><li>Each release dictionary has versions and a status, with its parent dictionary shown underneath</li><li>Categories that still need attention are flagged in red before anything moves on</li><li>Matching datapoints from the study family sit side by side, so mapping is a cut and paste, not a spreadsheet lookup</li><li>A datapoint that is already mapped is blocked with a warning that names where it's mapped, which stops one ID pointing at two things</li><li>Workspace, trend and view history tabs keep every change traceable</li></ul></div>
+<figure class="shot" style="margin:0;max-width:581px;justify-self:center"><img src="img/dmt-mapping.jpg" alt="Release dictionary screen in the MDM tool: a 2021 Spring MRI dictionary at version 5, in progress. Categories on the left with red flags, persistent IDs and datapoints in a table, and below, the release dictionary beside the study family with one conflicting row highlighted and the message This datapoint is already mapped" width="581" height="867" loading="lazy"><figcaption>Mapping persistent IDs in the release dictionary, with a conflict caught before it ships</figcaption></figure>
+</section>
+<section><h2>Results</h2>
+<ul class="wins">
+<li><b>Less manual QA</b>Early validation and automation cut manual quality-assurance work.</li>
+<li><b>Faster publication</b>The new pipeline published studies faster than the old process.</li>
+<li><b>One tool</b>Far fewer support tickets and long email chains.</li>
+<li><b>Satisfied users</b>A post-launch survey showed strong satisfaction with clarity and usability.</li>
+<li><b>Ready for AI</b>The platform laid the groundwork for AI tagging and automated reporting.</li>
+</ul></section>
+<section><h2>Reflection</h2>
+<p class="big">Build internal tools around real user pain, not around legacy systems. Bringing UX, production constraints and data integrity together early helped us avoid technical debt and rework. Next time I'd set up KPI tracking earlier, to measure time on task and error rates before and after launch.</p>
+</section>
+<nav class="cs-next"><a href="#work">← All work</a><a href="#rai">Next: RAI, an AI research assistant →</a></nav>
+</div></div>
+</article>
+
+<article class="cs" id="rai" hidden aria-labelledby="rai-h">
+<header class="band cs-top"><div class="wrap">
+<a class="back" href="#work">← Back to work</a>
+<p class="meta">NIQ / MRI-Simmons · AI-powered decision intelligence</p>
+<h1 id="rai-h">RAI, an AI research assistant</h1>
+<p class="lede">An AI research assistant embedded in the platform that helps enterprise clients understand complex data, surface trusted insights and act on them. Answers are grounded in approved, verifiable sources.</p>
+<dl class="facts"><div><dt>My role</dt><dd>Senior Product Manager</dd></div><div><dt>Product</dt><dd>AI intelligence platform using retrieval-augmented generation</dd></div><div><dt>Team</dt><dd>PM (me), engineers, QA, automation team</dd></div><div><dt>Users</dt><dd>Enterprise research clients, technical and non-technical</dd></div></dl>
+</div></header>
+<div class="band cs-body"><div class="wrap">
+<figure class="shot cover"><img src="img/rai-assistant.jpg" alt="Insights AI panel open beside the My Work list: chat history on the left, a greeting from RAI and four suggested questions such as how to build an ideal target" width="1400" height="783"><figcaption>RAI opens beside the client's work, with past chats and suggested questions to start from</figcaption></figure>
+<section><h2>The client problem</h2>
+<p>Clients relied on large volumes of reports, PDFs, methodologies and documentation to understand their data. Getting insight meant manual searching, deep institutional knowledge and a lot of time.</p>
+<div class="cards">
+<div><h3>Unclear data</h3><p>Limited visibility into what data meant and how to use it.</p></div>
+<div><h3>Slow research</h3><p>Manual workflows that delayed decisions.</p></div>
+<div><h3>Low trust in AI</h3><p>AI outputs without transparency or sources.</p></div>
+<div><h3>Hard to act</h3><p>Insights that didn't carry into downstream workflows.</p></div>
+</div></section>
+<section><h2>Goals</h2>
+<ol class="steps">
+<li>Help clients quickly understand their data and its context</li>
+<li>Surface accurate, explainable insights from approved sources</li>
+<li>Enable natural-language exploration for technical and non-technical users</li>
+<li>Support downstream activation and decision making</li>
+<li>Scale safely in a governed enterprise environment</li>
+</ol></section>
+<section><h2>My role</h2>
+<div class="cards">
+<div><h3>Vision and roadmap</h3><p>Defined the product vision, business case and phased roadmap.</p></div>
+<div><h3>Cross-layer strategy</h3><p>Owned AI, UI, data, UX and platform strategy end to end.</p></div>
+<div><h3>Partnerships</h3><p>Worked across engineering, design, data science and go-to-market.</p></div>
+<div><h3>Governance and trust</h3><p>Balanced fast innovation with governance and risk.</p></div>
+</div></section>
+<section><h2>The solution</h2>
+<p>An AI layer on top of enterprise data and knowledge that turns static documentation into interactive, decision-ready answers.</p>
+<div class="cards">
+<div><h3>Plain-language questions</h3><p>Ask what data means, how it was derived and how to use it.</p></div>
+<div><h3>Cited answers</h3><p>Every response is grounded in approved content with citations.</p></div>
+<div><h3>Retrieval-augmented generation</h3><p>LLMs combined with retrieval for accuracy and consistency.</p></div>
+<div><h3>Knowledge ingestion</h3><p>A scalable pipeline for unstructured content and metadata.</p></div>
+<div><h3>Session context</h3><p>Conversations build on earlier questions to go deeper.</p></div>
+<div><h3>Ready to act</h3><p>Insights flow into targeting, planning and analysis.</p></div>
+</div>
+<div class="shots">
+<figure class="shot"><img src="img/rai-summary.jpg" alt="A crosstab report with the AI Summary panel open, listing three findings about AI use by generation, with a note that the content is AI-generated" width="1400" height="602" loading="lazy"><figcaption>AI Summary turns a crosstab into plain-language findings, labeled as AI-generated. Data blurred.</figcaption></figure>
+<figure class="shot"><img src="img/rai-upload.jpg" alt="AI Upload Integration panel: a client shares a media data Excel file and RAI suggests which data section and report type to use for their target age group" width="1366" height="768" loading="lazy"><figcaption>Upload a file and RAI points to the data and reports that answer the client's goal</figcaption></figure>
+</div></section>
+<section><h2>Phased delivery</h2>
+<ol class="phases">
+<li><b>Phase 1</b><h3>Core assistant</h3><ul><li>Natural-language search across content</li><li>Answers with citations</li><li>Document ingestion pipeline</li><li>Suggested questions, streaming answers</li><li>Early feedback tools</li></ul></li>
+<li><b>Phase 2</b><h3>Trust, memory and improvement</h3><ul><li>Memory within and across sessions</li><li>In-product feedback and bug reports</li><li>Analytics-driven iteration</li><li>Human escalation for edge cases</li></ul></li>
+<li><b>Phase 3</b><h3>Insight activation</h3><ul><li>Natural-language audience targeting</li><li>Word, PowerPoint and PDF uploads</li><li>Summaries and project workspaces</li><li>AI-assisted recommendations</li><li>Comparative and competitive analysis</li></ul></li>
+</ol></section>
+<section><h2>Client impact</h2>
+<p>RAI moved clients from static data to interactive intelligence.</p>
+<div class="chips big-chips"><span class="chip">Faster understanding</span><span class="chip">Trusted AI outputs</span><span class="chip">Deeper exploration</span><span class="chip">Clear paths to action</span><span class="chip">Better decisions</span></div>
+</section>
+<nav class="cs-next"><a href="#dmt">← Data Management Tool</a><a href="#spend-insights">Next: Spend Insights →</a></nav>
+</div></div>
+</article>
+
+<article class="cs" id="spend-insights" hidden aria-labelledby="si-h">
+<header class="band cs-top"><div class="wrap">
+<a class="back" href="#work">← Back to work</a>
+<p class="meta">Claude Code prototype · Personal finance</p>
+<h1 id="si-h">Spend Insights</h1>
+<p class="lede">A private budgeting prototype that turns bank and credit card CSV exports into a spending dashboard, right in the browser. I built it to test one question: will people trust automatic categories and alerts if they never have to hand over a bank login?</p>
+<dl class="facts"><div><dt>My role</dt><dd>Product manager, designer and builder</dd></div><div><dt>Built with</dt><dd>Claude Code, plain HTML, CSS and JavaScript</dd></div><div><dt>Timeline</dt><dd>December 2026</dd></div><div><dt>Status</dt><dd>Working prototype with fictional demo data</dd></div></dl>
+<div class="btns"><a class="btn solid" href="https://claude.ai/artifact/5oXbMQ53khNQAc6NE78zCd">Try it live ↗</a></div>
+</div></header>
+<div class="band cs-body"><div class="wrap">
+<figure class="shot cover"><img src="img/si-dashboard.jpg" alt="Spend Insights dashboard: total spend, monthly average, recurring charges, a monthly trend chart and alerts for a spending spike and duplicate charges" width="1400" height="860"></figure>
+<section><h2>The problem</h2>
+<p>Most budgeting apps ask for your bank login before they show you anything. The other route, a bank export, is messy: every bank uses different columns, merchant names arrive as codes like "SQ *JOE COFFEE", and card payments show up twice across checking and credit. Duplicate charges and new subscriptions hide in hundreds of rows.</p>
+<p class="hmw">How might we show people where their money goes without asking them to give up their data?</p>
+</section>
+<section><h2>Key decisions</h2>
+<p>The interesting work was in the trade-offs. Each one kept the product honest about what it could promise.</p>
+<div class="scroll"><table class="pairs"><thead><tr><th>Decision</th><th>Why</th><th>Trade-off</th></tr></thead><tbody>
+<tr><td>Process everything in the browser</td><td>No server means no data to leak and no trust to earn before the first insight</td><td>Nothing syncs between devices; budgets are saved per browser</td></tr>
+<tr><td>CSV upload instead of bank linking</td><td>Linking needs a data provider and a backend, which breaks the privacy promise</td><td>People export files by hand; the "Connect an account" flow is a clearly labeled demo</td></tr>
+<tr><td>Rule-based chat, not an LLM</td><td>Answers stay on the device, are predictable and always match the dashboard</td><td>It understands common question shapes, not anything a person might type</td></tr>
+<tr><td>Leave card payments and transfers out of spending</td><td>Stops the same dollars counting twice across checking and credit accounts</td><td>Totals need clear labels so they match what people expect</td></tr>
+<tr><td>Honest marketing page</td><td>No fake testimonials, user counts or bank logos, and a banner asking people not to upload real statements</td><td>Less startup polish, more trust</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>What I built</h2>
+<div class="cards">
+<div><h3>Multi-account upload</h3><p>Reads exports from any bank by detecting date, description and amount or debit and credit columns. Several accounts combine into one view.</p></div>
+<div><h3>Cleaning and categories</h3><p>Turns raw descriptions into merchant names and 12 categories. Fix one charge and every charge from that merchant follows.</p></div>
+<div><h3>Alerts</h3><p>Flags possible duplicate charges, new recurring subscriptions and months where a category spikes, with a link to cancel a subscription.</p></div>
+<div><h3>Budgets and a plan</h3><p>Monthly budgets per category, plus income, rent and savings goals with a breakdown of where each paycheck goes.</p></div>
+<div><h3>Ask your data</h3><p>A chat box that answers questions like "Am I over budget?" from the numbers on the page.</p></div>
+<div><h3>Excel export</h3><p>A real spreadsheet with transactions and summaries, built inside the browser so the data still never leaves the device.</p></div>
+</div>
+<figure class="shot"><img src="img/si-chat.jpg" alt="The chat answering Am I over budget with a list of categories, amounts and how much each is over or under" width="1400" height="666" loading="lazy"><figcaption>The chat answers from the same numbers as the dashboard</figcaption></figure>
+</section>
+<section class="split"><div><h2>Iterating on the budget view</h2><p>My first version drew a budget line on each category bar. Small categories became unreadable, because every bar shared one dollar scale, and it repeated what the Budgets card already showed.</p><p style="margin-top:12px">The second version measures each category against its own budget. Bars grow from a center line that means "on budget", red to the right for overspending and gray to the left for money left, sorted worst first. A $31 overspend on subscriptions is now as easy to spot as a $913 one.</p></div>
+<figure class="shot" style="margin:0"><img src="img/si-budget.jpg" alt="Over and under budget chart: Shopping and Dining far over budget in red, Travel and Groceries under budget in gray" width="1294" height="1610" loading="lazy"><figcaption>The vs. Budget view, November of the demo data</figcaption></figure>
+</section>
+<section><h2>What changed after review</h2>
+<ol class="steps">
+<li>Three "Try the live demo" buttons on the landing page became two, so the page asks once and gets out of the way</li>
+<li>The transactions table shows 10 rows with "Show more", instead of a page that never ended</li>
+<li>The view toggle stopped jumping around when switched, by giving the controls their own row</li>
+<li>A prototype banner and a one-click sample upload replaced asking visitors for real statements</li>
+</ol></section>
+<section><h2>What I'd measure</h2>
+<p>It has no real users yet, so there are no results to claim. These are the numbers a pilot would track.</p>
+<ul class="wins">
+<li><b>Time to first insight</b>From opening the page to seeing a useful number, without a sign-up.</li>
+<li><b>Category accuracy</b>The share of transactions people re-categorize by hand.</li>
+<li><b>Alert usefulness</b>Alerts acted on versus marked "Looks fine".</li>
+<li><b>Budget adoption</b>The share of people who set at least one budget.</li>
+<li><b>Return visits</b>Whether people come back next month with a new export.</li>
+</ul></section>
+<section><h2>What's next</h2>
+<ol class="phases">
+<li><b>Phase 1</b><h3>Validate</h3><ul><li>Test with 5 to 8 people using the sample data</li><li>Watch where they hesitate or distrust a number</li><li>Tune categories and alert thresholds</li></ul></li>
+<li><b>Phase 2</b><h3>Real data, safely</h3><ul><li>Security review before any real statements</li><li>More bank export formats</li><li>Optional encrypted save on the device</li></ul></li>
+<li><b>Phase 3</b><h3>Linking, if it earns it</h3><ul><li>Evaluate a bank data provider</li><li>Compare trust and drop-off against upload</li><li>Keep upload as the private option</li></ul></li>
+</ol></section>
+<section><h2>Reflection</h2>
+<p class="big">I first designed a spending app as static screens. Building it as working software answered questions the mockups couldn't: what messy data does to a clean chart, which numbers people double check, and where privacy changes the product. It's the same prototype-first habit I use at work, on a problem anyone can try.</p>
+<p class="note"><a href="#ui-design">See the original spending app design</a></p>
+</section>
+<nav class="cs-next"><a href="#rai">← RAI, an AI research assistant</a><a href="#product-insights">Next: Product Insights Hub →</a></nav>
+</div></div>
+</article>
+
+<article class="cs" id="product-insights" hidden aria-labelledby="pih-h">
+<header class="band cs-top"><div class="wrap">
+<a class="back" href="#work">← Back to work</a>
+<p class="meta">Claude Code prototype · Product analytics</p>
+<h1 id="pih-h">Product Insights Hub</h1>
+<p class="lede">A product analytics prototype that puts metrics and customer feedback on one screen, so a team can see where users drop off, why it happens and what to build next. I built it to show how I go from "the numbers moved" to "here's what we build", on a product anyone can open.</p>
+<dl class="facts"><div><dt>My role</dt><dd>Product manager, designer and builder</dd></div><div><dt>Built with</dt><dd>Claude Code, plain HTML, CSS and JavaScript, Claude for feedback themes</dd></div><div><dt>Timeline</dt><dd>December 2026</dd></div><div><dt>Status</dt><dd>Working prototype with simulated data; the recommendation step is in progress</dd></div></dl>
+<div class="btns"><a class="btn solid" href="https://claude.ai/artifact/Pw1mg9EQPrcZX5vZKyi47P">Try it live ↗</a></div>
+</div></header>
+<div class="band cs-body"><div class="wrap">
+<figure class="shot cover"><img src="img/pih-landing.jpg" alt="Product Insights Hub landing page: Understand what users do, and why, next to a preview of the tool showing a KYC funnel and a feedback theme about the SSN request" width="1400" height="860"></figure>
+<section><h2>The problem</h2>
+<p>Product teams look at dashboards in one place and customer feedback in another. Analysts see that a step in the funnel is leaking. Support sees angry tickets. Nobody connects the two, so roadmap debates turn into opinion contests. The numbers say where the problem is and how big it is; customers say why it's happening. A good decision needs both.</p>
+<p class="hmw">How might we put the "where" and the "why" of a drop-off on one screen, so the roadmap conversation starts from evidence?</p>
+</section>
+<section><h2>A product to analyze</h2>
+<p>Real product data can't go in a public portfolio, so I built one. Anchor is a fictional savings app with 5,000 simulated users over 12 months: sign-up, identity verification, bank linking, weekly deposits, a paid plan with a free trial, and an onboarding A/B test. I wrote 100 app reviews and support tickets to match the data. Problems are built in on purpose, like an SSN screen people don't trust and ID photos that fail more on Android, to test whether the tool finds them on its own.</p>
+<p class="note">From the <a href="https://claude.ai/artifact/Pw1mg9EQPrcZX5vZKyi47P">live demo</a> you can also click through a prototype of the Anchor app, including both onboarding flows from the A/B test.</p>
+</section>
+<section><h2>Key decisions</h2>
+<div class="scroll"><table class="pairs"><thead><tr><th>Decision</th><th>Why</th><th>Trade-off</th></tr></thead><tbody>
+<tr><td>Work with any product, not just the demo</td><td>The engine only knows two standard tables (users and events) plus a short profile, so any product can plug in</td><td>Teams have to shape their export into that format first</td></tr>
+<tr><td>Show the SQL under every number</td><td>People can check a number, rerun it on their warehouse, or learn how it's calculated</td><td>Every metric change means updating its query and its plain-English explanation</td></tr>
+<tr><td>Claude labels feedback; the page does the counting</td><td>AI does what it's good at (reading text) and every number stays reproducible</td><td>Labels can vary between runs, so every theme shows the quotes behind it for spot-checks</td></tr>
+<tr><td>Strict funnels with time windows</td><td>Recent signups who haven't had their full window don't look like failures</td><td>The newest weeks are left out of rates, which feels less "live"</td></tr>
+<tr><td>Takeaways written from the data</td><td>Each chart ends with a sentence that stays accurate when the numbers change</td><td>The wording is more templated than a hand-written readout</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>What I built</h2>
+<div class="cards">
+<div><h3>Growth, funnel and activation</h3><p>Weekly signups and active users, revenue and churn, a strict funnel with segment filters, and activation with time to activate.</p></div>
+<div><h3>Screen-by-screen drop-off</h3><p>Any flow broken down step by step. For Anchor, identity verification, including how long people wait in manual review.</p></div>
+<div><h3>Retention by cohort</h3><p>A heatmap by signup month and an average retention curve weighted by cohort size.</p></div>
+<div><h3>A/B test readout</h3><p>Lift, confidence interval, significance and a sample ratio check, explained in plain English.</p></div>
+<div><h3>Customer Voice</h3><p>Claude groups reviews and tickets into themes with sentiment and quotes, and links each theme to the step it explains. Visitors can paste their own feedback.</p></div>
+<div><h3>Connect your data</h3><p>Upload your own users, events and feedback files. Every view rebuilds around your product's events.</p></div>
+</div>
+<div class="shots">
+<figure class="shot"><img src="img/pih-kyc.jpg" alt="KYC drop-off view: each verification screen as a bar, with 21 percent quitting at the SSN step flagged as most users lost" width="1400" height="860" loading="lazy"><figcaption>Where: the SSN screen loses the most people inside verification</figcaption></figure>
+<figure class="shot"><img src="img/pih-voice.jpg" alt="Customer Voice tab: themes by volume split by sentiment, with SSN request feels risky as the top complaint" width="1400" height="860" loading="lazy"><figcaption>Why: the top complaint is the SSN request, linked to the same step</figcaption></figure>
+</div>
+<figure class="shot"><img src="img/pih-metrics.jpg" alt="Metrics tab overview: the product question, how a user moves through the product, and headline numbers for signups, weekly active users, conversion, subscribers and churn" width="1400" height="860" loading="lazy"><figcaption>The Metrics tab starts from the product question, not from a wall of charts</figcaption></figure>
+</section>
+<section><h2>What the demo surfaces</h2>
+<p>From Anchor's simulated data. The point isn't the numbers themselves but that the tool connects them to what customers say.</p>
+<ul class="wins">
+<li><b>47% activate</b>Under half of new users link a bank within 7 days, and most who do it do it on day one.</li>
+<li><b>21% quit at SSN</b>The biggest drop inside verification, and the top complaint in feedback (17 of 100, 94% negative).</li>
+<li><b>Android ID photos</b>76% of Android users get past the photo step against 89% on iOS, and 73% of photo complaints come from Android.</li>
+<li><b>+6.5 points</b>Letting people pick a savings goal before signing up raised bank linking, and the result is statistically significant.</li>
+</ul></section>
+<section><h2>What I'd measure</h2>
+<p>It has no real users yet, so there are no results to claim. These are the numbers a pilot with product teams would track.</p>
+<ul class="wins">
+<li><b>Time to a decision</b>From opening the data to a written recommendation the team agrees on.</li>
+<li><b>Evidence in recommendations</b>The share of roadmap proposals that cite both a metric and customer quotes.</li>
+<li><b>Theme accuracy</b>How often a PM agrees with Claude's theme for a piece of feedback.</li>
+<li><b>SQL use</b>How often people open, copy or rerun the queries behind a number.</li>
+</ul></section>
+<section><h2>What's next</h2>
+<ol class="phases">
+<li><b>Phase 1</b><h3>Recommendation</h3><ul><li>Rank problems by drop-off size and feedback volume</li><li>Draft an editable one-page PRD</li><li>Download it to share</li></ul></li>
+<li><b>Phase 2</b><h3>Test with PMs</h3><ul><li>Sessions with 5 to 8 product managers</li><li>Their own anonymized exports</li><li>Watch which numbers they trust and which they check</li></ul></li>
+<li><b>Phase 3</b><h3>Connect to a warehouse</h3><ul><li>Read from Snowflake instead of CSV files</li><li>Saved product profiles per team</li><li>Keep the SQL visible</li></ul></li>
+</ol></section>
+<section><h2>Reflection</h2>
+<p class="big">Building the analysis as software, not slides, forced the questions a deck lets you skip: what counts as active, when a cohort is too young to judge, and whether the AI or the code produces a number. It's the same prototype-first habit I use at work, applied to the part of the PM job that decides what gets built.</p>
+</section>
+<nav class="cs-next"><a href="#spend-insights">← Spend Insights</a><a href="#shelfnote">Next: Shelfnote →</a></nav>
+</div></div>
+</article>
+
+<article class="cs" id="shelfnote" hidden aria-labelledby="sn-h">
+<header class="band cs-top"><div class="wrap">
+<a class="back" href="#work">← Back to work</a>
+<p class="meta">Claude Code prototype · Retail software</p>
+<h1 id="sn-h">Shelfnote</h1>
+<p class="lede">Inventory and online listings for independent plant shops. Shelfnote cleans up the product list from an old register, counts stock from a phone, and drafts a care-guide listing for any plant it hasn't seen before. A person approves every listing before it goes online.</p>
+<dl class="facts"><div><dt>My role</dt><dd>Product manager, designer and builder</dd></div><div><dt>Built with</dt><dd>Claude Code, plain HTML, CSS and JavaScript, Claude for listing drafts</dd></div><div><dt>Timeline</dt><dd>December 2026</dd></div><div><dt>Status</dt><dd>Working prototype with a fictional shop; scanning is simulated</dd></div></dl>
+<div class="btns"><a class="btn solid" href="https://claude.ai/artifact/WestEvgtiH38gGD1BwRbau">Try it live ↗</a></div>
+</div></header>
+<div class="band cs-body"><div class="wrap">
+<figure class="shot cover"><img src="img/sn-landing.jpg" alt="Shelfnote landing page: a getting-started checklist above a phone running the stock count and the owner view showing count results" width="1400" height="860"></figure>
+<section><h2>The problem</h2>
+<div class="cards">
+<div><h3>Stock is alive</h3><p>Plants die, get damaged or are tossed without a sale, so records drift from what's on the tables within weeks. Many small shops only recount a few times a year.</p></div>
+<div><h3>Messy catalogs</h3><p>Old registers export cryptic, abbreviated product names. Cleaning thousands by hand is the slowest part of switching software.</p></div>
+<div><h3>Buyers shop on care</h3><p>Online customers want light needs, watering and pet safety before they buy, and writing that for every new arrival takes hours nobody has.</p></div>
+</div>
+<p class="hmw">How might a small plant shop keep stock and its online store accurate without a back office?</p>
+</section>
+<section><h2>Two people, two devices</h2>
+<p>The owner works on a laptop after close: imports, reviews drafts and orders from growers. Floor staff count, log dead plants and check in deliveries on a phone, between customers. The demo shows both screens side by side, and they stay in sync: open a tab on one and the other follows.</p>
+<figure class="shot"><img src="img/sn-count.jpg" alt="Count complete on the phone, with the owner view comparing records to counted stock for each product" width="1400" height="860" loading="lazy"><figcaption>The phone finishes the count; the owner sees every difference against the records</figcaption></figure>
+</section>
+<section><h2>Key decisions</h2>
+<div class="scroll"><table class="pairs"><thead><tr><th>Decision</th><th>Why</th><th>Trade-off</th></tr></thead><tbody>
+<tr><td>Scanning never stops</td><td>An unknown item becomes a draft and the count keeps going, so staff never stop to type</td><td>The owner has a review queue to clear afterwards</td></tr>
+<tr><td>AI drafts, people approve</td><td>Nothing reaches the store without an owner's click, and the owner always sets the price</td><td>One more step before a product is live</td></tr>
+<tr><td>Flag, don't invent</td><td>Pet safety and hardiness claims are flagged for checking. A wrong "pet safe" label is worse than none</td><td>Listings can look less complete at first</td></tr>
+<tr><td>Import is onboarding</td><td>The first thing a new shop does is the hardest, so it's fast and visible</td><td>More design effort on a screen people use once</td></tr>
+</tbody></table></div>
+<figure class="shot"><img src="img/sn-review.jpg" alt="Review new arrivals: Claude's draft listing for a calathea with care notes, and price fields left for the owner" width="1400" height="860" loading="lazy"><figcaption>Claude drafts the listing; the price is always the owner's</figcaption></figure>
+</section>
+<section><h2>What I built</h2>
+<div class="cards">
+<div><h3>Catalog cleanup</h3><p>Turns an abbreviated register export into clean names, categories and sizes, and flags what it couldn't tell.</p></div>
+<div><h3>Phone stock count</h3><p>Table by table, with a scan button, manual adjustments and loss logging for dead or damaged plants.</p></div>
+<div><h3>Review on either device</h3><p>Draft, price and approve new arrivals from the owner view or the phone.</p></div>
+<div><h3>Reorder and receive</h3><p>Suggested orders for anything running low, checked in on the phone when the delivery arrives, with short lines flagged.</p></div>
+<div><h3>Online store</h3><p>Only approved, in-stock products appear, with a publish step on both screens.</p></div>
+<div><h3>Guided demo</h3><p>A four-step checklist, a step bar on the phone and hover explanations on every button.</p></div>
+</div>
+<figure class="shot"><img src="img/sn-store.jpg" alt="The published store on the phone and in the owner view, with product photos and prices" width="1400" height="860" loading="lazy"><figcaption>Step 4: the store goes live on both screens</figcaption></figure>
+</section>
+<section><h2>What I'd measure</h2>
+<ul class="wins">
+<li><b>Time to first published store</b>From sign-up. The north star for onboarding.</li>
+<li><b>Complete listings</b>Share of the catalog with category, size, light and care notes.</li>
+<li><b>Drafts approved without edits</b>A read on AI quality, field by field.</li>
+<li><b>Second count in 30 days</b>Whether counting became a habit, not a one-off.</li>
+</ul></section>
+<section><h2>Reflection</h2>
+<p class="big">My other prototypes are in finance. This one tests the same habit on a different problem: find the job each person does, put it on the device they use for it, and let AI do the slow writing while people keep the decisions that matter.</p>
+</section>
+<nav class="cs-next"><a href="#product-insights">← Product Insights Hub</a><a href="#order-up">Next: Order Up! →</a></nav>
+</div></div>
+</article>
+
+<article class="cs" id="order-up" hidden aria-labelledby="ou-h">
+<header class="band cs-top"><div class="wrap">
+<a class="back" href="#work">← Back to earlier work</a>
+<p class="meta">UX case study · Mobile app</p>
+<h1 id="ou-h">Order Up!</h1>
+<p class="lede">A food delivery app that helps undecided New Yorkers choose what to eat with confidence. I took it from concept to prototype in 11 weeks.</p>
+<dl class="facts"><div><dt>My role</dt><dd>UX/UI designer, end to end</dd></div><div><dt>Timeline</dt><dd>11 weeks, April 12 to June 28</dd></div><div><dt>Methods</dt><dd>Interviews, personas, user flows, sketching, wireframes, user testing</dd></div><div><dt>Output</dt><dd>High-fidelity prototype with motion design</dd></div></dl>
+</div></header>
+<div class="band cs-body"><div class="wrap">
+<figure class="shot cover"><img src="img/ou-title.jpg" alt="Order Up! case study title with three app screens: home, cuisine picker and weekly order" width="1400" height="788"></figure>
+<section><h2>The problem</h2>
+<p>New York has more than 20,000 restaurants. Food apps give people options, not help deciding. Users jumped between one app to browse, another for reviews and a third for directions, so choosing became slow and joyless.</p>
+<p class="hmw">How might we help people make a confident decision about what to eat?</p>
+</section>
+<section><h2>Timeline</h2>
+<div class="gantt" role="img" aria-label="Research and strategy from April 12 to May 4, UX from May 4 to mid June, UI from late May to June 28">
+<div class="gl"><span>Apr 12</span><span>May 4</span><span>May 25</span><span>Jun 15</span><span>Jun 28</span></div>
+<div class="gr"><b style="--a:0%;--b:25%">Research</b></div>
+<div class="gr"><b style="--a:0%;--b:25%">Strategy</b></div>
+<div class="gr"><b style="--a:25%;--b:78%">UX: personas, flows, IA, sketches, wireframes, testing</b></div>
+<div class="gr"><b style="--a:50%;--b:100%">UI: visual design, motion, prototype</b></div>
+</div></section>
+<section class="split"><div><h2>Research</h2><p>I combined market and secondary research with interviews of frequent delivery-app users. Interviews were the most valuable part: people described exactly where the current process failed them.</p>
+<ul class="list"><li>Picking a restaurant took too long</li><li>People love reordering their go-tos but don't want to be stuck with them</li><li>Too many choices felt overwhelming</li><li>Trying a new place felt risky without enough information</li><li>People disliked delivery fees but didn't mind tipping</li></ul></div>
+<div class="quotes"><blockquote>"I like the options, but I feel overwhelmed by all the choices."</blockquote><blockquote>"I'm taking too long to decide."</blockquote><blockquote>"Ordering from a new place is like the lottery."</blockquote></div>
+</section>
+<section><h2>Who it's for</h2>
+<div class="cards two">
+<div><h3>Hesitant Hera</h3><p>Budget-conscious and skeptical. She wants to try new places without wasting time or money on a bad meal.</p></div>
+<div><h3>Foodie Ferren</h3><p>Loves discovering food across the city and wants fresh recommendations beyond the usual spots.</p></div>
+</div>
+<figure class="shot"><div class="tall"><img src="img/ou-persona.jpg" alt="Persona sheets for Hesitant Hera and Foodie Ferren with goals, frustrations, bio, personality and motivations" width="1400" height="1403" loading="lazy"></div><figcaption>Full persona sheets. Scroll to see both.</figcaption></figure>
+</section>
+<section><h2>User flow and information architecture</h2>
+<p>Changing the user flow was the most important part of the project, because it was the main pain point. I mapped every path a user might take so all their needs could be met inside the app, then worked out the navigation and information architecture.</p>
+<figure class="shot"><img src="img/ou-userflow.jpg" alt="Information architecture diagram showing the app's navigation tree" width="1400" height="681" loading="lazy"></figure>
+</section>
+<section><h2>Sketches and wireframes</h2>
+<p>Early sketches worked through navigation problems and became a paper prototype tested with five users. I fed what I learned into the wireframes, including error and empty states.</p>
+<div class="shots">
+<figure class="shot"><img src="img/ou-sketches.jpg" alt="Hand-drawn sketches of the app's screens" width="1400" height="553" loading="lazy"><figcaption>Early sketches, used as a paper prototype</figcaption></figure>
+<figure class="shot"><img src="img/ou-wireframes.jpg" alt="Grayscale wireframes of the home, search, quiz and order screens" width="1400" height="824" loading="lazy"><figcaption>Wireframes after the first round of testing</figcaption></figure>
+</div></section>
+<section><h2>The design</h2>
+<div class="cards">
+<div><h3>"Can't decide" quiz</h3><p>A short animated quiz on cuisine, price, delivery fee and distance that ends in a confident pick.</p></div>
+<div><h3>Quick reorder</h3><p>Go-to orders stay one tap away, next to fresh suggestions.</p></div>
+<div><h3>Plan ahead</h3><p>Busy users can schedule orders in advance for the week.</p></div>
+<div><h3>Motion with purpose</h3><p>Welcome, quiz and order-confirmed animations make the app feel fun.</p></div>
+</div>
+<figure class="shot"><img src="img/ou-quiz.jpg" alt="Six quiz screens: start, dietary restrictions, cuisine, price range, distance and the result" width="1400" height="1252" loading="lazy"><figcaption>The "Can't decide" quiz, for when you really don't know what you want</figcaption></figure>
+<div class="shots">
+<figure class="shot"><div class="tall"><img src="img/ou-hifi.jpg" alt="High-fidelity home, search and weekly order screens" width="1400" height="2322" loading="lazy"></div><figcaption>Home and search use filters, a map and playful food icons. Weekly order lets people meal-prep their delivery.</figcaption></figure>
+<figure class="shot"><img src="img/ou-order1.jpg" alt="Checkout, order confirmation, restaurant menu and reviews screens" width="1400" height="654" loading="lazy"><figcaption>Checkout, confirmation, menu and reviews</figcaption></figure>
+</div>
+<div class="shots">
+<figure class="shot"><img src="img/ou-final.jpg" alt="Final app screens laid out at an angle" width="1400" height="1283" loading="lazy"><figcaption>Final screens</figcaption></figure>
+<figure class="shot"><img src="img/ou-webview.jpg" alt="Order Up! on a laptop and a phone" width="1400" height="788" loading="lazy"><figcaption>Web view</figcaption></figure>
+</div>
+</section>
+<section><h2>Visual design and motion</h2>
+<p>A warm coral and teal palette, a script logo and a pigeon mascot give the app its personality. Animations welcome users, guide them into the quiz and celebrate the order.</p>
+<div class="shots anims">
+<figure class="shot"><img src="img/ou-welcome.gif" alt="Animation: the pigeon mascot waves hello" width="1000" height="1000" loading="lazy"><figcaption>Welcome</figcaption></figure>
+<figure class="shot"><img src="img/ou-takequiz.gif" alt="Animation: the pigeon fills out a quiz with a pencil" width="1000" height="1000" loading="lazy"><figcaption>Take the quiz</figcaption></figure>
+<figure class="shot"><img src="img/ou-thanks-anim.gif" alt="Animation: the pigeon rides a bike to deliver the order" width="1000" height="1000" loading="lazy"><figcaption>Order confirmed</figcaption></figure>
+</div>
+<figure class="shot"><div class="tall"><img src="img/ou-visual.jpg" alt="Style guide: colors, typography, logo, UI elements and photography" width="1400" height="5157" loading="lazy"></div><figcaption>Style guide. Scroll for colors, type, logo, UI elements and photography.</figcaption></figure>
+</section>
+<section><h2>What I learned</h2>
+<div class="cards">
+<div><h3>Listening is key</h3><p>Users' pain points sparked the whole concept.</p></div>
+<div><h3>Test, fix, test again</h3><p>The first test exposed an icon-placement issue I'd missed. Every round made the product better.</p></div>
+<div><h3>Animation brings joy</h3><p>Users responded strongly to the motion design. It made the app memorable.</p></div>
+</div></section>
+<nav class="cs-next"><a href="#shelfnote">← Shelfnote</a><a href="#venatus">Next: Venatus →</a></nav>
+</div></div>
+</article>
+
+<article class="cs" id="venatus" hidden aria-labelledby="ve-h">
+<header class="band cs-top"><div class="wrap">
+<a class="back" href="#work">← Back to earlier work</a>
+<p class="meta">UX case study · Web and mobile</p>
+<h1 id="ve-h">Venatus</h1>
+<p class="lede">A social platform that keeps gamers up to date with their community. The startup had a healthy free user base after two years and needed a subscription experience people would pay for.</p>
+<dl class="facts"><div><dt>My role</dt><dd>Product owner and UX designer</dd></div><div><dt>Timeline</dt><dd>8 weeks</dd></div><div><dt>Scope</dt><dd>30+ screens, web and mobile</dd></div><div><dt>Goal</dt><dd>Convert free users to paid subscribers</dd></div></dl>
+</div></header>
+<div class="band cs-body"><div class="wrap">
+<section><h2>The problem</h2>
+<p>Gamers had to visit many platforms to find reviews, streams, esports and news. Venatus set out to be one place for all of it, where players can also connect and build a better gaming community.</p>
+<h3 class="sub">Business objectives</h3>
+<ol class="steps"><li>Offer new users the premium plan (exclusive media and advanced trailers) during sign-up</li><li>Give returning free users a path to subscribe at sign-in and inside the product</li></ol>
+</section>
+<section><h2>Process</h2>
+<ol class="process">
+<li><b>Discover</b>Research, user interviews, competitive analysis</li>
+<li><b>Define</b>Persona, empathy mapping</li>
+<li><b>Ideate</b>Brainstorming, user flows</li>
+<li><b>Design</b>Visual design system, wireframes, high-fidelity mockups</li>
+<li><b>Test</b>Usability testing</li>
+</ol></section>
+<section class="split"><div><h2>Research</h2><p>Because Venatus already had an established audience, I interviewed existing gamers first, then went deeper into competitive research, including how streaming services handle premium sign-up.</p></div>
+<ul class="list"><li>Gamers piece together news and reviews from Reddit, Twitch, YouTube and Steam</li><li>Many distrust official news and reviews as biased</li><li>They cross-check several sources before buying a game</li><li>Watching others play is a big part of the fun</li></ul>
+</section>
+<section><h2>Interviews</h2>
+<p>I interviewed five gamers and sorted what each said into thoughts, feelings and actions on an affinity map. Patterns showed up quickly: everyone used several apps to stay current, and almost everyone described the wider gaming community as toxic.</p>
+<div class="scroll"><table class="pairs"><thead><tr><th>Gamer</th><th>How they play</th><th>Where they keep up</th><th>What stood out</th></tr></thead><tbody>
+<tr><td>Kevin</td><td>Every day, 3 to 5 games a month</td><td>Reddit, Steam, IGN, Polygon, Kotaku; YouTube for gameplay; watches esports</td><td>Trusts Reddit as unbiased, sees official news as biased, finds the community toxic</td></tr>
+<tr><td>Melvin</td><td>14 hours a week, 3 to 4 games a month</td><td>Twitch to find new games, Steam and Metacritic reviews, YouTube for gameplay</td><td>Likes variety on Twitch but doesn't engage; thinks E3 and official news are biased</td></tr>
+<tr><td>Howard</td><td>Every day, 3 to 5 games a month</td><td>YouTube, esports, suggested news feeds, games friends recommend</td><td>Plays to be social, checks Reddit a couple of times a month, stays out of the community</td></tr>
+<tr><td>Chris</td><td>Every other day, 2 games a month</td><td>Daily gaming videos, Twitch for esports, YouTube trailers, popular streamers</td><td>Checks game specs before buying; sees the community as toxic and young</td></tr>
+<tr><td>Franklin</td><td>4 days a week, 5 games a month</td><td>YouTube and Steam trailers, Twitch, esports league sites, friends</td><td>A casual gamer who plays to relax and be social; thinks the community is getting less toxic</td></tr>
+</tbody></table></div>
+<blockquote class="quote">"Gamers don't trust official news, they prefer the opinions of other gamers."<span>Key finding</span></blockquote>
+<h3 class="sub">What we learned</h3>
+<ul class="list"><li>Gamers follow games they aren't even playing, purely for entertainment</li><li>They keep up with gaming news but avoid engaging too much, because the community feels toxic</li><li>Before buying an expensive game they research heavily: trailers, gameplay streams and reviews</li></ul>
+</section>
+<section><h2>Who it's for</h2>
+<p>Gamer Jackson brings together the most common traits from the interviews: a 22-year-old college student who works part-time and plays 3 to 5 games a month, mostly with friends on Discord at night. He isn't competitive, but he hates missing news, and he researches carefully before he buys. Toxic players and biased news are what push him away.</p>
+<figure class="shot"><img src="img/ve-persona.jpg" alt="Persona card for Gamer Jackson, 22, college student and casual gamer, with personality, bio, motivations, goals, frustrations and the apps he uses" width="1400" height="788" loading="lazy"><figcaption>The Gamer Jackson persona, built from the interview patterns</figcaption></figure>
+</section>
+<section><h2>User flows</h2>
+<p>Premium had to be part of onboarding without blocking anyone. I mapped two flows: sign-up and sign-in, where new and returning users can choose premium or "maybe later", and exploring a new game, where premium members get beta keys and free users are pointed to the premium page.</p>
+<figure class="shot"><img src="img/ve-flow.jpg" alt="Two user flow diagrams: onboarding with an optional premium plan and payment, and exploring a new game with beta keys for premium members" width="1100" height="960" loading="lazy"><figcaption>Onboarding and premium flow (left) and the explore-a-new-game flow (right)</figcaption></figure>
+</section>
+<section><h2>What testing changed</h2>
+<div class="scroll"><table class="pairs"><thead><tr><th>Problem found in testing</th><th>Change made</th></tr></thead><tbody>
+<tr><td>The grid layout felt overwhelming</td><td>Broke up the grid with varying card sizes</td></tr>
+<tr><td>No way to see how many people were watching a stream</td><td>Added viewer counts to the stream overlay</td></tr>
+<tr><td>First-pass cards held too much information</td><td>Reorganized content and prioritized tags</td></tr>
+<tr><td>No messaging feature</td><td>Added messaging, posts and notifications between users</td></tr>
+</tbody></table></div></section>
+<section><h2>Final screens</h2>
+<p>A dark, game-forward interface with streams, news, reviews, community posts and premium perks like beta keys in one feed. Premium content has its own colour so people can spot it quickly, and game reviews sit apart from general posts because users said reviews mattered most.</p>
+<div class="shots">
+<figure class="shot"><img src="img/ve-home-posts.jpg" alt="Venatus home screen with a live stream, posts and game reviews, next to the posts feed with mixed card sizes" width="1200" height="1200" loading="lazy"><figcaption>Home and the posts feed, with varied card sizes after testing</figcaption></figure>
+<figure class="shot"><img src="img/ve-game-streams.jpg" alt="Valheim game page with followers, tags, a beta key button and posts, next to a live stream with viewer count and chat" width="1200" height="1200" loading="lazy"><figcaption>A game page with beta keys, and a live stream with viewer count and chat</figcaption></figure>
+</div>
+<figure class="shot"><img src="img/ve-screens.jpg" alt="Venatus mobile screens showing streams, game news, community posts and a beta key offer" width="1400" height="1400" loading="lazy"></figure>
+</section>
+<section><h2>Takeaways</h2>
+<div class="cards two">
+<div><h3>Share the interest</h3><p>Knowing the subject helps in interviews. People open up more with someone who shares their interest.</p></div>
+<div><h3>Prioritize testing</h3><p>Under time pressure, getting something in front of users should come first.</p></div>
+</div>
+<p class="big">If you're not sure, just test it.</p>
+</section>
+<nav class="cs-next"><a href="#order-up">← Order Up!</a><a href="#ui-design">Next: UI design →</a></nav>
+</div></div>
+</article>
+
+<article class="cs" id="ui-design" hidden aria-labelledby="ui-h">
+<header class="band cs-top"><div class="wrap">
+<a class="back" href="#work">← Back to earlier work</a>
+<p class="meta">Interface, brand and motion design</p>
+<h1 id="ui-h">UI design</h1>
+<p class="lede">I've often been the product manager and the designer on the same product. These pieces show the visual side of that work, from websites and app interfaces to packaging and motion.</p>
+<dl class="facts"><div><dt>My role</dt><dd>Product manager and UI designer</dd></div><div><dt>Tools</dt><dd>Figma, illustration, motion design</dd></div><div><dt>Background</dt><dd>BFA in Animation, School of Visual Arts</dd></div></dl>
+</div></header>
+<div class="band cs-body"><div class="wrap">
+<section><h2>Selected pieces</h2>
+<div class="piece"><div><h3>Spending app</h3><p>A budgeting app that shows where money goes, with a monthly budget ring, category limits and quick transfers. Shown as app pages and a social campaign.</p><p><a href="#spend-insights">See the working version, Spend Insights →</a></p></div>
+<div class="shots"><figure class="shot"><img src="img/ui-spending.jpg" alt="Three phone screens of the spending app: transfer, monthly budget ring and category budgets" width="1400" height="1400" loading="lazy"></figure>
+<figure class="shot"><div class="tall"><img src="img/ui-spending-page.jpg" alt="Final screens of the spending app" width="1400" height="2364" loading="lazy"></div></figure></div></div>
+<div class="piece"><div><h3>Travel planner</h3><p>A desktop trip planner that puts the day-by-day itinerary, map and budget on one screen, with friends invited to the same trip.</p></div>
+<div class="shots"><figure class="shot"><img src="img/ui-travel.jpg" alt="Travel planner showing a six-day Seoul trip with daily plans, a map and a budget breakdown" width="1400" height="996" loading="lazy"></figure></div></div>
+<div class="piece"><div><h3>Children's book app</h3><p>A tablet reading app for families: browse by age, length and genre, build bookshelves, and see what friends are reading.</p></div>
+<div class="shots"><figure class="shot"><img src="img/ui-tablet.jpg" alt="Children's book app shown on several tablets" width="1400" height="788" loading="lazy"></figure>
+<figure class="shot"><img src="img/ui-tablet-insta1.jpg" alt="Book app home screen with tags for age, length and genre, a library sidebar and friend activity" width="1080" height="1080" loading="lazy"></figure></div></div>
+<div class="piece"><div><h3>NYC Art Gallery website</h3><p>Exhibition pages for a gallery's Neoclassicism collection, with an editorial layout that lets the art lead.</p></div>
+<div class="shots"><figure class="shot"><img src="img/ui-gallery.jpg" alt="Dark gallery website pages featuring neoclassical paintings and sculpture" width="1400" height="1531" loading="lazy"></figure>
+<figure class="shot"><div class="tall"><img src="img/ui-gallery7.jpg" alt="Gallery museum information page with a grid of artworks" width="1400" height="2362" loading="lazy"></div></figure></div></div>
+<div class="piece"><div><h3>Sucus Cacti</h3><p>A plant shop website with a featured cactus carousel and editorial product pages.</p></div>
+<div class="shots"><figure class="shot"><img src="img/ui-cacti.jpg" alt="Sucus Cacti homepage with succulents hero and featured cactus carousel" width="1400" height="1400" loading="lazy"></figure>
+<figure class="shot"><div class="tall"><img src="img/ui-cacti-page.jpg" alt="Sucus Cacti product page" width="1400" height="2362" loading="lazy"></div></figure></div></div>
+<div class="piece"><div><h3>Soju label design</h3><p>Illustrated bottle labels with Korean typography, shown as product mockups.</p></div>
+<div class="shots"><figure class="shot"><img src="img/ui-soju.jpg" alt="Two green soju bottles with illustrated portrait labels" width="1400" height="1164" loading="lazy"></figure></div></div>
+<div class="piece"><div><h3>Order Up! motion</h3><p>Welcome, quiz and order-confirmed animations that gave the app its personality. <a href="#order-up">See the case study</a>.</p></div>
+<div class="shots anims"><figure class="shot"><img src="img/ou-welcome.gif" alt="Animation: the pigeon mascot waves hello" width="1000" height="1000" loading="lazy"></figure></div></div>
+</section>
+<nav class="cs-next"><a href="#venatus">← Venatus</a><a href="#work">Back to all work →</a></nav>
+</div></div>
+</article>
+</main>
+<footer><span>© 2026 Shayla Wyche</span><span>Designed and built with Claude Code</span></footer>
+<p id="dl-msg" role="status" aria-live="polite"></p>
+<script>
+{
+const ids=['dmt','rai','spend-insights','product-insights','shelfnote','order-up','venatus','ui-design'];
+const home=[...document.querySelectorAll('main > section')];
+const pages=[...document.querySelectorAll('main > article.cs')];
+const route=()=>{
+  const h=decodeURIComponent(location.hash.slice(1));
+  const isCase=ids.includes(h);
+  home.forEach(s=>{s.hidden=isCase});
+  pages.forEach(p=>{p.hidden=p.id!==h});
+  if(isCase){window.scrollTo(0,0);const t=document.getElementById(h+'-h')||document.querySelector('#'+h+' h1');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}}
+  else if(h){const el=document.getElementById(h);if(el)el.scrollIntoView()}
+  window.dispatchEvent(new Event('scroll'));
+};
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+<script>
+{
+// Scroll effects: wavy lines in the poster band, and a ring of work cards that turns.
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const waves=document.getElementById('waves');
+const N=17,ns='http://www.w3.org/2000/svg';
+const paths=[];
+for(let i=0;i<N;i++){const p=document.createElementNS(ns,'path');waves.appendChild(p);paths.push(p)}
+// The lines drift on their own, and part around the cursor like water, easing back when it leaves.
+let mx=-2000,my=-2000,ex=-2000,ey=-2000,inside=0,amp=0,vx=0;
+waves.addEventListener('pointermove',e=>{const r=waves.getBoundingClientRect();const nx=(e.clientX-r.left)/r.width*1000;vx=nx-mx;mx=nx;my=(e.clientY-r.top)/r.height*400;inside=1});
+waves.addEventListener('pointerleave',()=>{inside=0});
+const drawWaves=t=>{
+  if(ex<-1000){ex=mx;ey=my}
+  ex+=(mx-ex)*.12;ey+=(my-ey)*.12;amp+=(inside-amp)*.05;vx*=.9;
+  for(let i=0;i<N;i++){
+    const base=16+i*(368/(N-1));
+    let d='';
+    for(let x=0;x<=1000;x+=20){
+      const u=x/1000;
+      let y=base+22*Math.sin(u*4.2+t*.8+i*.22)*Math.sin(u*Math.PI)+9*Math.sin(u*10-t*1.25+i*.1);
+      if(amp>.002){
+        const dx=x-ex,dy=y-ey,f=Math.exp(-dx*dx/42000-dy*dy/16000);
+        y+=amp*f*(78*dy/(Math.abs(dy)+12))+amp*f*Math.max(-40,Math.min(40,vx))*1.1*Math.sin(dx/45);
+      }
+      d+=(x?'L':'M')+x+' '+y.toFixed(1);
+    }
+    paths[i].setAttribute('d',d);
+  }
+};
+drawWaves(0);
+if(!still){
+  let wOn=false,wRaf=0;
+  const wLoop=now=>{drawWaves(now/1000);wRaf=wOn?requestAnimationFrame(wLoop):0};
+  new IntersectionObserver(es=>{wOn=es[0].isIntersecting;if(wOn&&!wRaf)wRaf=requestAnimationFrame(wLoop)}).observe(waves);
+}
+
+// The career line draws itself as the About box scrolls into view.
+const stations=document.querySelector('.stations');
+const drawPath=()=>{
+  const r=stations.getBoundingClientRect();
+  if(r.height)stations.style.setProperty('--drawn',Math.min(1,Math.max(0,(innerHeight*.95-r.top)/(r.height+innerHeight*.1))).toFixed(3));
+};
+
+const work=document.getElementById('work'),orbit=document.getElementById('orbit');
+const arch=document.querySelector('.arch'),wtitle=work.querySelector('.wtitle'),caps=work.querySelector('.caps'),wnav=work.querySelector('.wnav');
+const cards=[...work.querySelectorAll('.card')],n=cards.length,step=360/n;
+const prev=document.getElementById('w-prev'),next=document.getElementById('w-next'),count=document.getElementById('w-count');
+let ring=null,R=0,pos=0,goal=0,act=-1,spin=0;
+const box=(cls,w,h,tf)=>{const d=document.createElement('div');d.className=cls;d.style.cssText='width:'+w+'px;height:'+h+'px;left:'+(-w/2)+'px;top:'+(-h/2)+'px;transform:'+tf;return d};
+// Curved pieces are built from narrow flat slices, each showing its part of the whole face.
+const buildRing=()=>{
+  R=Math.min(innerWidth*(innerWidth<700?.46:.3),orbit.clientHeight/1.5);
+  orbit.style.perspective=R*4.2+'px';
+  orbit.textContent='';
+  ring=document.createElement('div');ring.className='ring';
+  const K=10,arc=step*.86,da=arc/K,sw=2*R*Math.tan(da*Math.PI/360),W=sw*K,H=R*.84;
+  cards.forEach((c,i)=>{
+    const g=document.createElement('div');g.className='rc';g.dataset.i=i;
+    const pic=c.querySelector('.pic'),typed=pic.classList.contains('type');
+    for(let k=0;k<K;k++){
+      const a=i*step+(k-(K-1)/2)*da;
+      const add=(cls,r,plain)=>{
+        const s=box('s '+cls,sw+1.6,H,'rotateY('+a+'deg) translateZ('+r+'px)');
+        const f=pic.cloneNode(!plain);
+        f.className='face '+pic.className.replace('pic','');
+        f.style.cssText='width:'+W+'px;left:'+(-k*sw)+'px;border-radius:'+R*.11+'px'+(typed?';padding:'+R*.08+'px '+R*.1+'px':'');
+        const b=f.querySelector('b'),t=f.querySelector('span'),m=f.querySelector('img');
+        if(b)b.style.fontSize=R*.25+'px';
+        if(t)t.style.fontSize=Math.max(11,R*.056)+'px';
+        if(m)m.loading='eager';
+        s.appendChild(f);g.appendChild(s);
+      };
+      if(typed){add('b',R-1.5,true);add('f',R,false)}else add('b',R,false);
+    }
+    ring.appendChild(g);
+  });
+  const rib=document.createElement('div');rib.className='rib';
+  rib.style.transform='translateY('+R*.05+'px) rotateZ(4deg)';
+  const M=40,P=4,rr=R*1.07,rw=2*rr*Math.tan(Math.PI/M),rh=R*.14;
+  for(let k=0;k<M;k++){
+    const tf=r=>'rotateY('+k*360/M+'deg) translateZ('+r+'px)';
+    rib.appendChild(box('s b',rw+.8,rh,tf(rr-1.5)));
+    const s=box('s f',rw+.8,rh,tf(rr)),w=document.createElement('div');
+    w.className='w';w.style.cssText='width:'+rw*P+'px;left:'+(-(k%P)*rw)+'px;font-size:'+R*.066+'px';
+    w.innerHTML='<span>Selected work</span><span>✦</span>';
+    s.appendChild(w);rib.appendChild(s);
+  }
+  ring.appendChild(rib);orbit.appendChild(ring);turn();
+};
+const turn=()=>{
+  if(ring)ring.style.transform='rotateZ(-7deg) rotateX(-9deg) rotateY('+(-pos*step).toFixed(2)+'deg)';
+  const i=Math.round(pos);
+  if(i!==act){act=i;cards.forEach((c,k)=>c.classList.toggle('act',k===i));count.textContent=(i+1)+' of '+n;prev.disabled=i===0;next.disabled=i===n-1}
+};
+const spinFrame=()=>{
+  pos+=(goal-pos)*.14;
+  if(Math.abs(goal-pos)<.0015)pos=goal;
+  turn();
+  spin=pos===goal?0:requestAnimationFrame(spinFrame);
+};
+// Scroll position picks the card; each one pauses at the front before the ring moves on.
+const placeWork=()=>{
+  if(!ring||work.hidden)return;
+  const r=work.getBoundingClientRect();
+  const q=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))*(n-1);
+  const i=Math.floor(q),t=q-i;
+  goal=i+t*t*t*(t*(t*6-15)+10);
+  if(!spin&&goal!==pos)spin=requestAnimationFrame(spinFrame);
+};
+const go=i=>{
+  const r=work.getBoundingClientRect();
+  scrollTo({top:scrollY+r.top+(r.height-innerHeight)*Math.min(n-1,Math.max(0,i))/(n-1),behavior:'smooth'});
+};
+prev.addEventListener('click',()=>go(act-1));
+next.addEventListener('click',()=>go(act+1));
+orbit.addEventListener('click',e=>{
+  const g=e.target.closest('.rc');if(!g)return;
+  const i=+g.dataset.i,a=cards[i].querySelector('a.more');
+  if(i!==act)go(i);else if(a)a.click();
+});
+let sizeKey='';
+const fitWork=()=>{
+  if(work.hidden||!work.offsetWidth)return;
+  const on=!still&&innerHeight>=520;
+  work.classList.toggle('on',on);
+  if(!on){ring=null;orbit.textContent='';return}
+  const key=innerWidth+'x'+orbit.clientHeight;
+  if(key!==sizeKey||!ring){sizeKey=key;buildRing()}
+  placeWork();
+};
+const orbitRO=new ResizeObserver(fitWork);orbitRO.observe(work);orbitRO.observe(orbit);
+addEventListener('resize',fitWork);
+fitWork();
+let ticking=false;
+const frame=()=>{
+  ticking=false;
+  drawPath();
+  // About into Work: the camera flies through the WORK arch. The arch grows past the viewer and fades,
+  // while the ring of projects zooms up from the distance to full size.
+  if(!work.hidden){
+    const wr=work.getBoundingClientRect(),q=Math.min(1,Math.max(0,1-wr.top/innerHeight));
+    const e=q*q*(3-2*q),a=Math.min(1,q*1.4);
+    arch.style.transform='scale('+(1+a*a*2.6).toFixed(3)+')';
+    arch.style.opacity=(1-a).toFixed(3);
+    const zoom=wr.top>0&&work.classList.contains('on');
+    orbit.style.transform=zoom?'scale('+(.3+.7*e).toFixed(3)+')':'';
+    orbit.style.opacity=zoom?(.15+.85*e).toFixed(3):'';
+    caps.style.opacity=wnav.style.opacity=zoom?Math.max(0,(q-.55)/.45).toFixed(3):'';
+    wtitle.style.transform=wr.top>0?'translateY('+((1-q)*60).toFixed(1)+'px)':'';
+    wtitle.style.opacity=wr.top>0?(.25+.75*q).toFixed(3):'';
+  }
+  placeWork();
+};
+const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+if(!still){
+  addEventListener('scroll',onScroll,{passive:true});
+  frame();
+}
+}
+</script>
+<script>
+{
+// What I offer: letters grow heavier and lean as the cursor nears; with no cursor a slow drift passes through them.
+const list=document.getElementById('words'),tile=list.closest('.offer');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const letters=[];
+  list.querySelectorAll('li').forEach(li=>{
+    const text=li.textContent,read=document.createElement('span'),show=document.createElement('span');
+    read.className='vh';read.textContent=text;show.setAttribute('aria-hidden','true');
+    [...text].forEach(ch=>{const s=document.createElement('span');s.className='lt';s.textContent=ch;show.append(s);letters.push({s,v:0,set:-1})});
+    li.replaceChildren(read,show);
+  });
+  const paint=(l,v)=>{
+    const q=Math.round(v*100);if(q===l.set)return;l.set=q;
+    l.s.style.fontWeight=Math.round(400+300*v);
+    l.s.style.transform=q?'skewX('+(-6*v).toFixed(1)+'deg)':'';
+  };
+  // Size the type so the longest line still fits at its heaviest.
+  const fit=()=>{
+    if(!list.clientWidth)return;
+    list.style.fontSize='20px';
+    letters.forEach(l=>{l.s.style.fontWeight=900;l.s.style.transform='';l.set=-1});
+    let wide=1;
+    list.querySelectorAll('li>[aria-hidden]').forEach(x=>{wide=Math.max(wide,x.getBoundingClientRect().width)});
+    list.style.fontSize=Math.min(19,(list.clientWidth-6)/wide*20).toFixed(2)+'px';
+    letters.forEach(l=>paint(l,l.v));
+  };
+  let mx=0,my=0,here=false,seen=false,raf=0,then=0;
+  const tick=now=>{
+    raf=seen?requestAnimationFrame(tick):0;
+    if(now-then<14)return;
+    then=now;
+    const box=list.getBoundingClientRect(),size=parseFloat(list.style.fontSize)||24,reach=size*4.5;
+    let x=mx,y=my;
+    if(!here){x=box.left+box.width*(.4+.38*Math.sin(now/1500));y=box.top+box.height*(.5+.48*Math.sin(now/3700))}
+    const goal=letters.map(l=>{const r=l.s.getBoundingClientRect();return Math.max(0,1-Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)/reach)});
+    letters.forEach((l,i)=>{l.v+=(goal[i]-l.v)*.16;paint(l,l.v)});
+  };
+  addEventListener('pointermove',e=>{
+    if(!seen||e.pointerType==='touch')return;
+    const r=tile.getBoundingClientRect();
+    here=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;
+    mx=e.clientX;my=e.clientY;
+  },{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{here=false});
+  new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(tick)}).observe(tile);
+  let w=0;
+  new ResizeObserver(()=>{if(list.clientWidth!==w){w=list.clientWidth;fit()}}).observe(list);
+  fit();
+  if(document.fonts)document.fonts.ready.then(fit);
+}
+}
+</script>
+<script>
+{
+const msg=document.getElementById('dl-msg');
+const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>{msg.textContent=''},4000)};
+let dl;
+const ready=(window.claude&&claude.use)?claude.use('downloads').then(d=>{dl=d;return d}).catch(()=>null):Promise.resolve(null);
+document.addEventListener('click',async e=>{
+  const a=e.target.closest('a[data-resume]');
+  if(!a) return;
+  if(!(window.claude&&claude.use)) return; // opened as a plain page: the normal link downloads the file
+  e.preventDefault();
+  if(dl===undefined){say('One moment…');await ready;}
+  if(!dl){say('Download isn\'t available on this link. Email shaylawych@gmail.com and I\'ll send my resume.');return;}
+  try{
+    const blob=await (await fetch(a.getAttribute('href'))).blob();
+    await dl.save({filename:'Shayla-Wyche-Resume.pdf',data:blob});
+    say('Resume downloaded.');
+  }catch(err){
+    if(err&&err.code==='declined') return;
+    if(err&&err.code==='rate_limited'){say('One moment, then try again.');return;}
+    say('Download is not available here. Email me and I will send my resume.');
+  }
+});
+ready;
+}
+</script>
+<script>
+{
+// Hero: she holds a laptop showing the top of this page. Scrolling zooms into the screen until it fills the window, then the real page takes over.
+const hero=document.getElementById('hero'),stick=hero.querySelector('.stick'),layer=document.getElementById('hz'),screen=document.getElementById('hscreen'),
+  intro=document.getElementById('hintro'),who=document.getElementById('hwho'),bob=document.getElementById('hbob'),pic=document.getElementById('hpic');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),smooth=e=>e*e*(3-2*e);
+if(still)hero.classList.add('flat');
+
+// a copy of the page's header and first screen goes on the laptop, laid out at the window's size and shrunk to fit
+const mini=document.createElement('div');mini.className='hmini';mini.setAttribute('aria-hidden','true');mini.inert=true;
+[document.querySelector('body>header'),document.querySelector('main>.bento')].forEach(n=>{
+  if(!n)return;
+  const c=n.cloneNode(true);c.removeAttribute('id');
+  c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  c.querySelectorAll('img').forEach(i=>{i.loading='eager'});
+  c.querySelectorAll('a,button,[tabindex]').forEach(e=>e.setAttribute('tabindex','-1'));
+  mini.append(c);
+});
+screen.append(mini);
+
+let g=null,done=null;
+const span=()=>Math.max(1,hero.offsetHeight-stick.offsetHeight);
+const measure=()=>{
+  layer.style.transform='';
+  const L=layer.getBoundingClientRect(),s=screen.getBoundingClientRect();
+  if(!s.width){g=null;return}
+  const W=L.width,H=L.height,S=Math.max(W/s.width,H/s.height);
+  g={cx:s.left-L.left+s.width/2,cy:s.top-L.top+s.height/2,S,W,H};
+  mini.style.width=W+'px';mini.style.height=H+'px';
+  mini.style.left=(s.width-W/S)/2+'px';mini.style.top=(s.height-H/S)/2+'px';
+  mini.style.transform='scale('+(1/S)+')';
+};
+const setDone=d=>{if(d===done)return;done=d;hero.classList.toggle('done',d)};
+const onScroll=()=>{
+  if(hero.hidden||still)return;
+  const p=clamp((scrollY-hero.offsetTop)/span());
+  // hand over to the real page once the hero has scrolled to its end (checked by layout, not only by scroll events)
+  setDone(p>=.999||hero.getBoundingClientRect().bottom<=innerHeight+1);
+  // a page loaded while hidden measures the screen as zero: measure again once it can be seen
+  if(!g)measure();
+  if(!g)return;
+  const k=smooth(clamp((p-.05)/.95)),s=g.S**k,e=(s-1)/(g.S-1);
+  // the screen's centre slides to the window's centre as it grows, so at the end the copy sits exactly where the real page will be
+  layer.style.transform=`translate(${(g.cx+(g.W/2-g.cx)*e-g.cx*s).toFixed(2)}px,${(g.cy+(g.H/2-g.cy)*e-g.cy*s).toFixed(2)}px) scale(${s.toFixed(4)})`;
+  intro.style.opacity=clamp(1-k*4).toFixed(3);
+};
+
+// on a case study page the hero steps aside; coming back to the home page puts it in front again
+const caseCheck=first=>{
+  const h=decodeURIComponent(location.hash.slice(1)),el=h&&document.getElementById(h);
+  const isCase=!!(el&&el.classList.contains('cs'));
+  const was=hero.hidden;hero.hidden=isCase;
+  if(!isCase){measure();onScroll();if(was&&!first&&el)el.scrollIntoView()}
+};
+addEventListener('hashchange',()=>caseCheck(false));
+addEventListener('resize',()=>{measure();onScroll()});
+new ResizeObserver(()=>{measure();onScroll()}).observe(stick);
+addEventListener('scroll',onScroll,{passive:true});
+if(!pic.complete)pic.addEventListener('load',()=>{measure();onScroll()});
+if(document.fonts)document.fonts.ready.then(()=>{measure();onScroll()});
+caseCheck(true);
+
+// she turns her head toward the cursor, all the way round. turn/c000..c191 are the 192 frames of her turnaround video.
+// GX/GY: which way she faces in each frame (tenths, measured from the video; x right, y down). Her head circles right, up, left, down, then back to centre.
+if(!still){
+  const GX=[0,0,0,1,-2,-2,-1,2,10,10,9,12,15,15,15,18,16,21,24,27,32,39,42,42,47,55,60,62,67,71,75,75,78,81,83,84,88,88,86,86,86,87,88,88,85,82,79,81,83,79,75,76,70,67,60,59,53,49,45,45,38,33,28,26,26,26,25,22,14,8,-5,-9,-17,-24,-26,-30,-32,-37,-36,-43,-46,-43,-45,-41,-39,-45,-48,-49,-56,-60,-63,-61,-67,-69,-71,-76,-76,-78,-78,-82,-80,-80,-84,-89,-90,-88,-89,-93,-95,-93,-97,-95,-102,-106,-108,-109,-107,-107,-105,-100,-100,-99,-91,-88,-79,-81,-76,-75,-71,-65,-62,-58,-55,-47,-35,-33,-22,-17,-17,-11,-10,-6,-3,-1,-4,6,12,12,14,18,21,22,25,29,29,30,30,26,29,25,25,26,25,24,23,26,25,24,29,31,30,27,25,29,27,26,24,23,23,23,23,20,18,17,14,13,14,13,15,16,16,16];
+  const GY=[0,0,0,0,-2,0,0,1,3,6,11,15,19,21,21,22,17,13,10,4,-5,-12,-27,-31,-34,-40,-43,-48,-48,-52,-51,-51,-50,-54,-55,-49,-46,-48,-48,-43,-39,-37,-35,-33,-27,-29,-28,-28,-23,-21,-16,-8,-1,8,16,22,26,37,38,42,45,46,46,47,49,49,51,50,54,53,62,76,79,82,80,77,77,73,74,77,80,82,84,89,89,86,87,87,82,83,80,84,79,79,77,70,77,72,74,72,68,65,63,57,60,62,58,51,54,51,45,46,43,44,45,43,43,38,39,34,33,30,28,30,38,37,44,43,45,45,39,32,26,27,17,15,18,14,12,11,11,6,6,3,-5,-5,-2,-4,-4,-8,-5,-9,-8,-6,-5,-6,-7,-8,-7,-8,-3,0,4,5,8,9,10,9,9,5,3,-1,-6,-5,-3,0,1,2,3,2,6,7,8,6,3,5,6,6,7,7,6,7].map(v=>-v);
+  const NF=GX.length;
+  // her head turns further sideways than up or down, so each axis is scaled to its own reach
+  const NX=GX.map(v=>v/109),NY=GY.map(v=>v<0?v/89:v/55);
+  // frames mid-blink or mid-wink are never aimed at, only passed through
+  const blink=i=>(i>=9&&i<=19)||(i>=124&&i<=132)||(i>=158&&i<=168);
+  const imgs=[];
+  const wrap=document.createElement('div');wrap.className='hset';
+  for(let i=0;i<NF;i++){
+    let im;
+    if(i===0)im=pic;
+    else{im=new Image();im.src=`turn/c${String(i).padStart(3,'0')}.webp`;im.alt='';im.draggable=false;im.decoding='async';im.width=640;im.height=640;im.style.visibility='hidden'}
+    imgs.push(im);wrap.append(im);
+  }
+  bob.prepend(wrap);
+  let ready=false,cur=0;
+  Promise.all(imgs.map(im=>im.decode?im.decode().catch(()=>{}):null)).then(()=>{ready=true});
+  const show=n=>{n=(n+NF)%NF;if(n===cur)return;imgs[n].style.visibility='visible';imgs[cur].style.visibility='hidden';cur=n};
+  const nearest=(x,y)=>{let b=0,bd=1e9;for(let i=0;i<NF;i++){if(blink(i))continue;const d=(NX[i]-x)**2+(NY[i]-y)**2;if(d<bd){bd=d;b=i}}return b};
+  // walk along the video toward the target frame, the short way round, so the head moves the way it did when filmed
+  const walk=t=>{let d=t-cur;if(d>NF/2)d-=NF;if(d<-NF/2)d+=NF;if(!d)return;const s=Math.sign(d)*Math.min(Math.abs(d),Math.max(1,Math.round(Math.abs(d)/14)));show(cur+s)};
+  let tx=0,ty=0,x=0,y=0,vx=0,vy=0,last=-1e9,acc=0,prev=performance.now();
+  addEventListener('pointermove',e=>{if(e.pointerType==='touch'||done)return;const r=who.getBoundingClientRect();
+    let dx=(e.clientX-(r.left+r.width/2))/(innerWidth*.4),dy=(e.clientY-(r.top+r.height*.27))/(innerHeight*.45);
+    const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}
+    tx=dx;ty=dy;last=performance.now()},{passive:true});
+  document.addEventListener('pointerleave',()=>{tx=0;ty=0});
+  const tick=now=>{
+    requestAnimationFrame(tick);
+    const dt=now-prev;prev=now;
+    onScroll();
+    if(done||hero.hidden||!ready)return;
+    if(now-last>2500){
+      // no cursor nearby (or a touch screen): she plays her turnaround on her own, at the video's 24 fps
+      acc+=dt;while(acc>=1000/24){acc-=1000/24;show(cur+1)}
+      return;
+    }
+    acc=0;
+    vx=(vx+(tx-x)*.08)*.74;vy=(vy+(ty-y)*.08)*.74;x+=vx;y+=vy;
+    walk(nearest(x,y));
+  };
+  requestAnimationFrame(tick);
+  const hop=()=>{bob.classList.remove('hop');void bob.offsetWidth;bob.classList.add('hop')};
+  who.addEventListener('click',hop);
+  who.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hop()}});
+}
+}
+</script>
+<script>
+// Impact bars grow in, and a small arrow invites scrolling while the intro tiles fill the screen.
+{
+const bars=document.querySelector('main .bars'),nudge=document.getElementById('nudge'),hero=document.getElementById('hero'),bento=document.querySelector('main>.bento');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroOff=()=>!hero||hero.hidden||hero.classList.contains('done')||hero.classList.contains('flat');
+const nums=bars?[...bars.querySelectorAll('.bar b')].map(b=>[b,parseFloat(b.textContent)]):[];
+let grown=false;
+if(bars)bars.classList.add('wait');
+const grow=()=>{
+  grown=true;bars.classList.add('in');
+  if(still)return;
+  const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,3);nums.forEach(([b,v])=>b.textContent=Math.round(v*e)+'%');if(k<1)requestAnimationFrame(step)};
+  nums.forEach(([b])=>b.textContent='0%');requestAnimationFrame(step);
+};
+const check=()=>{
+  const off=heroOff();
+  if(bars&&!grown&&off){const r=bars.getBoundingClientRect();if(r.height&&r.top<innerHeight*.92&&r.bottom>0)grow()}
+  if(nudge){
+    const show=off&&bento&&bento.offsetParent!==null&&bento.getBoundingClientRect().top>-80;
+    nudge.classList.toggle('gone',!show);
+  }
+};
+addEventListener('scroll',check,{passive:true});
+addEventListener('resize',check);
+addEventListener('hashchange',()=>setTimeout(check,60));
+setTimeout(check,300);
+}
+</script>
+</body>
+</html>
