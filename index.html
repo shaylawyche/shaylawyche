@@ -88,7 +88,7 @@ nav>*{display:flex;align-items:center}
 .t-ph .live{color:#00796b!important}.t-ph .live::before{background:#00897b!important}
 .tnote{font-size:14.5px;color:var(--soft);margin-top:8px}
 a.thumb{text-decoration:none;color:inherit}a.thumb:hover{transform:translateY(-3px)}
-a.thumb .live{display:inline-flex;align-items:center;gap:5px;color:var(--accink)}
+a.thumb .live{display:flex;justify-content:center;align-items:center;gap:5px;color:var(--accink)}
 a.thumb .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink)}
 .card .links2{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
 .card .body>a.more,.card .body>.nda{display:flex;justify-content:center}
@@ -1494,15 +1494,20 @@ if(!still){
     imgs.push(im);wrap.append(im);
   }
   bob.prepend(wrap);
-  let ready=false,cur=0;
-  Promise.all(imgs.map(im=>im.decode?im.decode().catch(()=>{}):null)).then(()=>{ready=true});
-  const show=n=>{n=(n+NF)%NF;if(n===cur)return;imgs[n].style.visibility='visible';imgs[cur].style.visibility='hidden';cur=n};
-  const nearest=(x,y)=>{let b=0,bd=1e9;for(let i=0;i<NF;i++){if(blink(i))continue;const d=(NX[i]-x)**2+(NY[i]-y)**2;if(d<bd){bd=d;b=i}}return b};
-  // walk along the video toward the target frame, the short way round, so the head moves the way it did when filmed
-  const walk=t=>{let d=t-cur;if(d>NF/2)d-=NF;if(d<-NF/2)d+=NF;if(!d)return;const s=Math.sign(d)*Math.min(Math.abs(d),Math.max(1,Math.round(Math.abs(d)/14)));show(cur+s)};
+  // she starts following at once, using whichever frames have arrived; the rest join in as they load
+  const ready=true;let cur=0;
+  // a frame is used only once the browser has fully decoded it, so a newly shown frame never flashes blank
+  const dec=imgs.map(()=>false);dec[0]=true;
+  imgs.forEach((im,i)=>{if(i&&im.decode)im.decode().then(()=>{dec[i]=true}).catch(()=>{})});
+  const ok=i=>dec[(i+NF)%NF];
+  const show=n=>{n=(n+NF)%NF;if(n===cur||!ok(n))return;imgs[n].style.visibility='visible';imgs[cur].style.visibility='hidden';cur=n};
+  const nearest=(x,y)=>{let b=cur,bd=1e9;for(let i=0;i<NF;i++){if(blink(i)||!ok(i))continue;const d=(NX[i]-x)**2+(NY[i]-y)**2;if(d<bd){bd=d;b=i}}return b};
+  // walk along the video toward the target frame, the short way round, so the head moves the way it did when filmed (skipping frames still loading)
+  const walk=t=>{let d=t-cur;if(d>NF/2)d-=NF;if(d<-NF/2)d+=NF;if(!d)return;const g=Math.sign(d);let n=cur+g*Math.min(Math.abs(d),Math.max(1,Math.round(Math.abs(d)/14)));while(!ok(n)&&((n-cur)*g)<Math.abs(d))n+=g;show(n)};
+  const step=()=>{for(let k=1;k<NF;k++)if(ok(cur+k)){show(cur+k);return}};
   let tx=0,ty=0,x=0,y=0,vx=0,vy=0,last=-1e9,acc=0,prev=performance.now();
   addEventListener('pointermove',e=>{if(e.pointerType==='touch'||done)return;const r=who.getBoundingClientRect();
-    let dx=(e.clientX-(r.left+r.width/2))/(innerWidth*.4),dy=(e.clientY-(r.top+r.height*.27))/(innerHeight*.45);
+    let dx=((r.left+r.width/2)-e.clientX)/(innerWidth*.4),dy=(e.clientY-(r.top+r.height*.27))/(innerHeight*.45);
     const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}
     tx=dx;ty=dy;last=performance.now()},{passive:true});
   document.addEventListener('pointerleave',()=>{tx=0;ty=0});
@@ -1513,7 +1518,7 @@ if(!still){
     if(done||hero.hidden||!ready)return;
     if(now-last>2500){
       // no cursor nearby (or a touch screen): she plays her turnaround on her own, at the video's 24 fps
-      acc+=dt;while(acc>=1000/24){acc-=1000/24;show(cur+1)}
+      acc+=dt;while(acc>=1000/24){acc-=1000/24;step()}
       return;
     }
     acc=0;
